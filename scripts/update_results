@@ -1040,13 +1040,17 @@ def build(client: Client) -> dict:
             entry.pop(field, None)
         kept.append(entry)
 
+    def wave_minutes(entry: dict) -> int:
+        match = re.match(r"(\d{1,2}):(\d{2})", entry.get("startWave") or "")
+        if not match:
+            return 99 * 60
+        return int(match.group(1)) * 60 + int(match.group(2))
+
     kept.sort(
         key=lambda entry: (
-            entry["division"],
-            entry["category"],
-            entry["seconds"] is None,
-            entry["seconds"] or 10**9,
-            entry["members"][0] if entry["members"] else "",
+            entry.get("date") or "9999-99-99",
+            wave_minutes(entry),
+            " ".join(display_members(entry)),
         )
     )
 
