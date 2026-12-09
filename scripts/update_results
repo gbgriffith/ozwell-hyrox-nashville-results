@@ -1,0 +1,1076 @@
+#!/usr/bin/env python3
+"""Refresh Ozwell HYROX Nashville results from the public timing pages.
+
+Reads the roster in data/roster.txt and searches the official start list
+(startlist.hyrox.com) and results (results.hyrox.com) for the 2026 Nashville
+event only. Those are the same search pages a visitor uses. The script does
+not call any private or undocumented API.
+
+From the repo root:
+
+    python3 scripts/update_results
+
+Then commit data/results.json and results.csv.
+
+A name that matches more than one Nashville entry in the same division and
+category is left out of the data file and printed in the report. One athlete
+may still have several entries when those entries are different divisions
+(singles plus doubles, doubles plus relay, and so on).
+"""
+
+from __future__ import annotations
+
+import argparse
+import html as html_lib
+import json
+import re
+import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ROSTER_PATH = ROOT / "data" / "roster.txt"
+JSON_PATH = ROOT / "data" / "results.json"
+CSV_PATH = ROOT / "results.csv"
+
+USER_AGENT = (
+    "Mozilla/5.0 (compatible; OzwellResults/1.0; "
+    "+https://gbgriffith.github.io/ozwell-hyrox-nashville-results/)"
+)
+RACE = "2026 Nashville"
+DAYS = {
+    "Wednesday": "2026-12-09",
+    "Thursday": "2026-12-10",
+    "Friday": "2026-12-11",
+    "Saturday": "2026-12-12",
+    "Sunday": "2026-12-13",
+}
+SPLIT_LABELS = [
+    (re.compile(r"^running\s*1$", re.I), "run1", "Run 1"),
+    (re.compile(r"skierg", re.I), "skiErg", "SkiErg"),
+    (re.compile(r"^running\s*2$", re.I), "run2", "Run 2"),
+    (re.compile(r"sled push", re.I), "sledPush", "Sled Push"),
+    (re.compile(r"^running\s*3$", re.I), "run3", "Run 3"),
+    (re.compile(r"sled pull", re.I), "sledPull", "Sled Pull"),
+    (re.compile(r"^running\s*4$", re.I), "run4", "Run 4"),
+    (re.compile(r"burpee", re.I), "burpeeBroadJumps", "Burpee Broad Jumps"),
+    (re.compile(r"^running\s*5$", re.I), "run5", "Run 5"),
+    (re.compile(r"\brow", re.I), "rowing", "Rowing"),
+    (re.compile(r"^running\s*6$", re.I), "run6", "Run 6"),
+    (re.compile(r"farmer", re.I), "farmersCarry", "Farmers Carry"),
+    (re.compile(r"^running\s*7$", re.I), "run7", "Run 7"),
+    (re.compile(r"sandbag", re.I), "sandbagLunges", "Sandbag Lunges"),
+    (re.compile(r"^running\s*8$", re.I), "run8", "Run 8"),
+    (re.compile(r"wall ball", re.I), "wallBalls", "Wall Balls"),
+    (re.compile(r"roxzone", re.I), "roxzone", "Roxzone"),
+    (re.compile(r"run total", re.I), "runTotal", "Run total"),
+    (re.compile(r"best run", re.I), "bestRunLap", "Best run lap"),
+]
+
+
+class FetchError(RuntimeError):
+    pass
+
+
+def load_roster(path: Path) -> list[str]:
+    names = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            names.append(re.sub(r"\s+", " ", line))
+    if len(names) != len(set(names)):
+        raise SystemExit(f"{path} has a duplicate name")
+    return names
+
+
+def roster_parts(full: str) -> tuple[str, str]:
+    bits = full.split(" ")
+    if len(bits) < 2:
+        raise SystemExit(f"Roster name needs a first and last name: {full}")
+    return " ".join(bits[:-1]), bits[-1]
+
+
+def norm_token(value: str) -> str:
+    value = value.lower().replace("’", "'")
+    value = re.sub(r"[^a-z0-9]+", " ", value)
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def parse_seconds(value: str | None) -> int | None:
+    if not value:
+        return None
+    value = value.strip()
+    if value in {"–", "-", "—", ""}:
+        return None
+    if not re.fullmatch(r"\d{1,3}(:\d{1,2}){1,2}", value):
+        return None
+    parts = [int(p) for p in value.split(":")]
+    if any(p > 59 for p in parts[1:]):
+        return None
+    if len(parts) == 3:
+        seconds = parts[0] * 3600 + parts[1] * 60 + parts[2]
+    else:
+        seconds = parts[0] * 60 + parts[1]
+    return seconds or None
+
+
+def format_time(seconds: int) -> str:
+    hours, rem = divmod(seconds, 3600)
+    minutes, secs = divmod(rem, 60)
+    if hours:
+        return f"{hours}:{minutes:02d}:{secs:02d}"
+    return f"{minutes}:{secs:02d}"
+
+
+def clean_html(fragment: str) -> str:
+    fragment = re.sub(r"<br\s*/?>", " ", fragment, flags=re.I)
+    fragment = re.sub(r"<[^>]+>", " ", fragment)
+    fragment = html_lib.unescape(fragment)
+    fragment = fragment.replace("\xa0", " ")
+    return re.sub(r"\s+", " ", fragment).strip()
+
+
+def blankish(value: str | None) -> bool:
+    return not value or value.strip() in {"–", "-", "—", ""}
+
+
+class Client:
+    def __init__(self, cache: Path | None, delay: float):
+        self.cache = cache
+        self.delay = delay
+        self._lock = threading.Lock()
+        self._next = 0.0
+        if cache:
+            cache.mkdir(parents=True, exist_ok=True)
+
+    def get(self, url: str) -> str:
+        key = None
+        if self.cache:
+            key = self.cache / (re.sub(r"[^A-Za-z0-9]+", "_", url)[:180] + ".html")
+            if key.exists() and key.stat().st_size > 0:
+                return key.read_text(encoding="utf-8")
+        last_error = None
+        for attempt in range(4):
+            with self._lock:
+                wait = self._next - time.monotonic()
+                if wait > 0:
+                    time.sleep(wait)
+                self._next = time.monotonic() + self.delay
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            try:
+                with urllib.request.urlopen(req, timeout=45) as response:
+                    body = response.read().decode("utf-8", "replace")
+                if key:
+                    key.write_text(body, encoding="utf-8")
+                return body
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+                last_error = exc
+                time.sleep(1.5 * (attempt + 1))
+        raise FetchError(f"{url} failed: {last_error}")
+
+
+def discover_results_base(client: Client) -> str:
+    # Follow the public results home page to the current season.
+    html = client.get("https://results.hyrox.com/")
+    # The body is the season page after redirects, but urllib's geturl is not
+    # returned here. The season link is in the canonical search form action
+    # and in the nav. Prefer a season path found in the HTML, else season-9.
+    match = re.search(r"https://results\.hyrox\.com/(season-\d+)/", html)
+    if not match:
+        match = re.search(r"href=\"/(season-\d+)/", html)
+    season = match.group(1) if match else "season-9"
+    return f"https://results.hyrox.com/{season}/"
+
+
+def option_values(html: str, select_id: str) -> list[str]:
+    match = re.search(
+        rf'<select[^>]*id="{re.escape(select_id)}"[^>]*>(.*?)</select>',
+        html,
+        re.S,
+    )
+    if not match:
+        return []
+    return re.findall(r'<option value="([^"]+)"', match.group(1))
+
+
+def nashville_event_ids(results_html: str) -> list[str]:
+    """Event ids for 2026 Nashville, taken from the public results form.
+
+    Overall ids contain BNA26 (Nashville's airport code). The daily ids are the
+    options immediately above that block, stopping at the previous event's
+    overall or youngstars options.
+    """
+    values = option_values(results_html, "default-lists-event")
+    indexes = [i for i, value in enumerate(values) if "BNA26" in value]
+    if not indexes:
+        raise SystemExit(
+            "Could not find 2026 Nashville (BNA26) in the public results form. "
+            "The event list may have changed; update scripts/update_results."
+        )
+    start = indexes[0]
+    while start > 0:
+        previous = values[start - 1]
+        upper = previous.upper()
+        if "OVERALL" in upper or "YOUNGSTARS" in upper or upper.startswith("HY"):
+            break
+        start -= 1
+    end = indexes[-1] + 1
+    while end < len(values) and "BNA26" in values[end]:
+        end += 1
+    return values[start:end]
+
+
+def heading(html: str) -> str:
+    match = re.search(r"<h2>(.*?)</h2>", html, re.S)
+    return clean_html(match.group(1)) if match else ""
+
+
+def division_from_heading(title: str) -> str | None:
+    if RACE not in title:
+        return None
+    upper = title.upper()
+    if "PRO DOUBLES" in upper:
+        return "Pro Doubles"
+    if "DOUBLES" in upper:
+        return "Doubles"
+    if "RELAY" in upper:
+        return "Relay"
+    if "ADAPTIVE" in upper:
+        return "Adaptive"
+    if re.search(r"\bPRO\b", upper):
+        return "Pro"
+    return "Open"
+
+
+def day_from_text(text: str) -> str | None:
+    for day in DAYS:
+        if re.search(rf"\b{day}\b", text):
+            return day
+    return None
+
+
+def category_from_wave(wave: str) -> str:
+    upper = wave.upper()
+    if re.search(r"\bMIXED\b", upper):
+        return "Mixed"
+    if re.search(r"\bWOMEN\b", upper):
+        return "Women"
+    if re.search(r"\bMEN\b", upper):
+        return "Men"
+    return ""
+
+
+def division_label(division: str) -> str:
+    return {
+        "Open": "Singles Open",
+        "Pro": "Singles Pro",
+        "Doubles": "Doubles",
+        "Pro Doubles": "Pro Doubles",
+        "Relay": "Relay",
+        "Adaptive": "Adaptive",
+    }.get(division, division)
+
+
+def query_url(base: str, params: dict) -> str:
+    return base + "?" + urllib.parse.urlencode(params)
+
+
+def parse_people(display: str) -> list[dict]:
+    """Turn a list-row label into people.
+
+    Singles rows look like 'Hermon, Nathan (USA)'. Team rows look like
+    'Taylor Reeves, Mike Lucido'. Returns an empty list when the label is a
+    team name rather than member names.
+    """
+    text = re.sub(r"\s*\([A-Z]{3}\)\s*", " ", display)
+    text = re.sub(r"\s+", " ", text).strip(" ,")
+    parts = [part.strip() for part in text.split(",") if part.strip()]
+    if not parts:
+        return []
+    if len(parts) == 2 and len(parts[1].split()) == 1:
+        return [
+            {
+                "first": parts[1],
+                "last": parts[0],
+                "display": f"{parts[1]} {parts[0]}",
+            }
+        ]
+    people = []
+    for part in parts:
+        tokens = part.split()
+        if len(tokens) < 2:
+            return []
+        people.append(
+            {
+                "first": " ".join(tokens[:-1]),
+                "last": tokens[-1],
+                "display": part,
+            }
+        )
+    return people
+
+
+def parse_official_name(value: str) -> dict | None:
+    value = re.sub(r"\s*\([A-Z]{3}\)\s*$", "", value).strip()
+    if "," not in value:
+        return None
+    last, first = [piece.strip() for piece in value.split(",", 1)]
+    if not first or not last:
+        return None
+    return {"first": first, "last": last, "display": f"{first} {last}"}
+
+
+def strip_labels(fragment: str) -> str:
+    return re.sub(
+        r'<div class="visible-xs-block[^"]*"[^>]*>.*?</div>',
+        "",
+        fragment,
+        flags=re.S,
+    )
+
+
+def field_values(fragment: str, class_name: str) -> list[str]:
+    values = []
+    pattern = rf'class="[^"]*\b{class_name}\b[^"]*"[^>]*>(.*?)</div>'
+    for inner in re.findall(pattern, fragment, re.S):
+        text = clean_html(strip_labels(inner))
+        if text:
+            values.append(text)
+    return values
+
+
+def parse_list_rows(page: str) -> list[dict]:
+    rows = []
+    for chunk in re.split(r"<li class=\"", page)[1:]:
+        if "list-group-header" in chunk[:120] or "list-info" in chunk[:80]:
+            continue
+        link = re.search(r'<h4[^>]*>\s*<a href="([^"]+)">([^<]+)</a>', chunk)
+        if not link:
+            continue
+        href = html_lib.unescape(link.group(1))
+        params = urllib.parse.parse_qs(urllib.parse.urlparse(href).query)
+        idp = (params.get("idp") or [""])[0]
+        event = (params.get("event") or [""])[0]
+        chunk = strip_labels(chunk)
+        places = []
+        for value in re.findall(
+            r'class="[^"]*\btype-place\b[^"]*"[^>]*>([^<]+)', chunk
+        ):
+            value = clean_html(value)
+            if value and value not in {"Rank", "Rank (AG)"}:
+                places.append(value)
+        times = field_values(chunk, "type-time")
+        misc = field_values(chunk, "type-field") + field_values(chunk, "type-eval")
+        misc += field_values(chunk, "type-age_class")
+        age = next(
+            (
+                value
+                for value in misc
+                if re.fullmatch(r"\d+\s*[-–]\s*\d+|\d+\+", value)
+            ),
+            "",
+        )
+        day = next((value for value in misc if value in DAYS), "")
+        wave = next((value for value in misc if "HYROX" in value.upper()), "")
+        bib = next((value for value in misc if re.fullmatch(r"\d{2,}", value)), "")
+        finish = next((value for value in times if parse_seconds(value)), "")
+        rows.append(
+            {
+                "idp": idp,
+                "event": event,
+                "href": href,
+                "display": clean_html(link.group(2)),
+                "rank": int(places[0]) if places and places[0].isdigit() else None,
+                "rankAgeGroup": int(places[1]) if len(places) > 1 and places[1].isdigit() else None,
+                "time": finish,
+                "ageGroup": age.replace(" ", "").replace("–", "-"),
+                "day": day,
+                "startWave": wave,
+                "bib": bib,
+                "people": parse_people(clean_html(link.group(2))),
+            }
+        )
+    return rows
+
+
+def result_count(page: str) -> str:
+    match = re.search(r'class="list-info__text str_num">(.*?)<', page)
+    return clean_html(match.group(1)) if match else ""
+
+
+def is_official(page: str) -> bool | None:
+    if re.search(r"Unofficial Results", page):
+        return False
+    if re.search(r">Official Results<", page):
+        return True
+    return None
+
+
+def parse_detail(page: str) -> dict:
+    members = []
+    meta = {}
+    for row in re.findall(r"<tr\b[^>]*>.*?</tr>", page, re.S):
+        cells = [clean_html(cell) for cell in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row, re.S)]
+        if len(cells) < 2:
+            continue
+        label, value = cells[0], cells[1]
+        if re.fullmatch(r"Member \d+", label) or label == "Athlete":
+            person = parse_official_name(value)
+            if person:
+                members.append(person)
+            continue
+        if label in {
+            "Bib Number",
+            "Age Group",
+            "Race",
+            "Division",
+            "Day",
+            "Startwave",
+            "Rank (M/W)",
+            "Rank (AG)",
+            "Overall Time",
+            "Disqual Reason",
+            "*Penalty",
+            "*Bonus",
+            "Info",
+            "Club",
+            "Team",
+            "Team Name",
+        }:
+            meta[label] = "" if blankish(value) else value
+    summaries = []
+    for part in re.split(r"Workout summary", page)[1:]:
+        part = re.split(r"Race replay|</table>", part, maxsplit=1)[0]
+        splits = []
+        for row in re.findall(r"<tr\b[^>]*>.*?</tr>", part, re.S):
+            cells = [clean_html(cell) for cell in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row, re.S)]
+            if len(cells) < 2 or cells[0] in {"Split", "Time", "Place"}:
+                continue
+            place = cells[2] if len(cells) > 2 else ""
+            if blankish(place) or not re.fullmatch(r"\d+", place):
+                place = ""
+            splits.append({"label": cells[0], "time": cells[1], "place": place})
+        if splits:
+            summaries.append(splits)
+    return {"members": members, "meta": meta, "summaries": summaries}
+
+
+def map_splits(raw_splits: list[dict]) -> list[dict]:
+    mapped = []
+    for raw in raw_splits:
+        label = raw["label"]
+        key = None
+        short = label
+        for pattern, split_key, split_label in SPLIT_LABELS:
+            if pattern.search(label):
+                key = split_key
+                short = split_label
+                break
+        if key is None:
+            continue
+        seconds = parse_seconds(raw["time"])
+        mapped.append(
+            {
+                "key": key,
+                "label": short,
+                "time": format_time(seconds) if seconds else "",
+                "seconds": seconds,
+                "place": int(raw["place"]) if raw["place"] else None,
+            }
+        )
+    order = [item[1] for item in SPLIT_LABELS]
+    mapped.sort(key=lambda item: order.index(item["key"]) if item["key"] in order else 99)
+    return mapped
+
+
+def last_name_hit(text: str, last: str) -> bool:
+    return re.search(rf"\b{re.escape(last)}\b", text, re.I) is not None
+
+
+def row_priority(row: dict) -> tuple:
+    """Prefer an overall finish, then any finish, then a row that has a wave."""
+    return (
+        1 if "OVERALL" in row.get("event", "") and row.get("time") else 0,
+        1 if row.get("time") else 0,
+        1 if row.get("startWave") else 0,
+    )
+
+
+def row_could_match(row: dict, last: str) -> bool:
+    """Keep a search hit when the label shows that last name or a team name.
+
+    Doubles and relay rows are sometimes a team name, with the members only on
+    the detail page. Those rows have no parsed people, so they stay candidates
+    until the detail page confirms a roster member. Rows that do parse into
+    people are kept only when one of those last names matches.
+    """
+    if last_name_hit(row["display"], last):
+        return True
+    if not row["people"]:
+        return True
+    wanted = norm_token(last)
+    return any(norm_token(person["last"]) == wanted for person in row["people"])
+
+
+def member_matches(person: dict, roster: list[str]) -> list[tuple[str, str]]:
+    first = norm_token(person["first"])
+    last = norm_token(person["last"])
+    hits = []
+    for full in roster:
+        roster_first, roster_last = roster_parts(full)
+        if norm_token(roster_last) != last:
+            continue
+        wanted = norm_token(roster_first)
+        if first == wanted:
+            hits.append((full, "exact"))
+        elif first.split(" ")[:1] == [wanted] and len(first.split()) > 1:
+            hits.append((full, "middle"))
+    return hits
+
+
+def search_pages(client: Client, base: str, kind: str, event: str, last: str) -> list[str]:
+    pages = []
+    seen = set()
+    for page_number in range(1, 6):
+        params = {
+            "pid": "startlist_list" if kind == "start" else "list",
+            "pidp": "upcoming_nav" if kind == "start" else "ranking_nav",
+            "event": event,
+            "event_main_group": RACE,
+            "search[name]": last,
+            "num_results": "100",
+            "lang": "EN_CAP",
+        }
+        if page_number > 1:
+            params["page"] = str(page_number)
+        page = client.get(query_url(base, params))
+        title = heading(page)
+        if RACE not in title:
+            break
+        rows = parse_list_rows(page)
+        fresh = [row for row in rows if row["idp"] and row["idp"] not in seen]
+        if not fresh and page_number > 1:
+            break
+        for row in fresh:
+            seen.add(row["idp"])
+        pages.append(page)
+        count = result_count(page)
+        if len(rows) < 100 and ">" not in count:
+            break
+        if page_number == 1 and len(rows) < 100:
+            break
+    return pages
+
+
+def base_id(idp: str) -> str:
+    return re.sub(r"_[A-Z]{3}$", "", idp)
+
+
+def absolute_href(base: str, href: str) -> str:
+    if href.startswith("http"):
+        return href
+    return urllib.parse.urljoin(base, href)
+
+
+def build(client: Client) -> dict:
+    roster = load_roster(ROSTER_PATH)
+    lasts = sorted({roster_parts(name)[1] for name in roster})
+    results_base = discover_results_base(client)
+    results_home = client.get(results_base)
+    event_ids = nashville_event_ids(results_home)
+    print(f"Results base: {results_base}", file=sys.stderr)
+    print("Nashville event ids:", ", ".join(event_ids), file=sys.stderr)
+
+    confirmed = []
+    for event in event_ids:
+        probe = client.get(
+            query_url(
+                results_base,
+                {
+                    "pid": "list",
+                    "pidp": "ranking_nav",
+                    "event": event,
+                    "event_main_group": RACE,
+                    "search[name]": "zzzznotanathlete",
+                    "num_results": "25",
+                    "lang": "EN_CAP",
+                },
+            )
+        )
+        title = heading(probe)
+        division = division_from_heading(title)
+        if not division:
+            print(f"Skipping {event}: heading {title!r} is not Nashville", file=sys.stderr)
+            continue
+        confirmed.append((event, division, day_from_text(title)))
+    if not confirmed:
+        raise SystemExit("No Nashville divisions responded on the public results page.")
+    print(
+        "Using divisions: "
+        + ", ".join(f"{event}={division}" for event, division, _day in confirmed),
+        file=sys.stderr,
+    )
+
+    start_base = "https://startlist.hyrox.com/"
+    jobs = []
+    for event, division, heading_day in confirmed:
+        for last in lasts:
+            # Overall ids are results rollups. The start list is published per day.
+            if "OVERALL" not in event:
+                jobs.append(("start", start_base, event, division, heading_day, last))
+            jobs.append(("result", results_base, event, division, heading_day, last))
+
+    found = {}
+    found_lock = threading.Lock()
+    official_flag = None
+
+    def run_job(job):
+        kind, base, event, division, heading_day, last = job
+        pages = search_pages(client, base, kind, event, last)
+        hits = []
+        official = None
+        for page in pages:
+            title = heading(page)
+            if division_from_heading(title) != division:
+                continue
+            if is_official(page) is not None:
+                official = is_official(page)
+            for row in parse_list_rows(page):
+                if not row_could_match(row, last):
+                    continue
+                row = dict(row)
+                row["kind"] = kind
+                row["division"] = division
+                row["headingDay"] = heading_day
+                row["sourceUrl"] = absolute_href(base, row["href"])
+                hits.append(row)
+        return hits, official
+
+    print(f"Searching {len(jobs)} public list pages...", file=sys.stderr)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = [pool.submit(run_job, job) for job in jobs]
+        done = 0
+        for future in as_completed(futures):
+            hits, official = future.result()
+            done += 1
+            if done % 40 == 0:
+                print(f"  {done}/{len(jobs)}", file=sys.stderr)
+            with found_lock:
+                if official is not None:
+                    official_flag = official
+                for hit in hits:
+                    slot = found.setdefault(
+                        base_id(hit["idp"]),
+                        {"start": None, "result": None},
+                    )
+                    current = slot[hit["kind"]]
+                    if current is None or row_priority(hit) > row_priority(current):
+                        slot[hit["kind"]] = hit
+
+    print(f"Candidate entries: {len(found)}. Reading detail pages...", file=sys.stderr)
+    detail_jobs = []
+    for record in found.values():
+        for kind in ("start", "result"):
+            row = record[kind]
+            if row:
+                detail_jobs.append((kind, row["sourceUrl"]))
+
+    details = {}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {
+            pool.submit(client.get, url): (kind, url) for kind, url in detail_jobs
+        }
+        for future in as_completed(futures):
+            kind, url = futures[future]
+            try:
+                details[url] = parse_detail(future.result())
+            except FetchError as exc:
+                print(f"Detail failed {url}: {exc}", file=sys.stderr)
+                details[url] = None
+
+    entries = []
+    notes = []
+    for record in found.values():
+        start = record["start"]
+        result = record["result"]
+        anchor = result or start
+        detail = None
+        for row in (result, start):
+            if row and details.get(row["sourceUrl"]):
+                parsed = details[row["sourceUrl"]]
+                if parsed and parsed["members"]:
+                    detail = parsed
+                    break
+        if detail is None:
+            for row in (result, start):
+                if row and details.get(row["sourceUrl"]):
+                    detail = details[row["sourceUrl"]]
+                    break
+        members = detail["members"] if detail and detail["members"] else (anchor["people"] or [])
+        if not members:
+            # Team name row with no readable members. Keep it only when the
+            # display name itself is an exact roster name, which it is not for
+            # a team. Report it so a person can check the page.
+            if anchor and any(last_name_hit(anchor["display"], roster_parts(name)[1]) for name in roster):
+                notes.append(
+                    {
+                        "display": anchor["display"],
+                        "url": anchor["sourceUrl"],
+                        "reason": "List row did not include member names. Left out.",
+                    }
+                )
+            continue
+        claims = []
+        match_kinds = []
+        for person in members:
+            for full, kind in member_matches(person, roster):
+                claims.append(full)
+                match_kinds.append(kind)
+        if not claims:
+            continue
+        meta = detail["meta"] if detail else {}
+        day = (
+            (start or {}).get("day")
+            or day_from_text(meta.get("Day", ""))
+            or (result or {}).get("headingDay")
+            or ""
+        )
+        wave = (start or {}).get("startWave") or meta.get("Startwave", "")
+        category = category_from_wave(wave)
+        division = anchor["division"]
+        age = (
+            meta.get("Age Group")
+            or (result or {}).get("ageGroup")
+            or (start or {}).get("ageGroup")
+            or ""
+        )
+        bib = meta.get("Bib Number") or (start or {}).get("bib") or (result or {}).get("bib") or ""
+        seconds = parse_seconds(meta.get("Overall Time")) or parse_seconds((result or {}).get("time"))
+        rank = None
+        rank_text = meta.get("Rank (M/W)", "")
+        if rank_text.isdigit():
+            rank = int(rank_text)
+        elif result and result.get("rank"):
+            rank = result["rank"]
+        rank_age = None
+        age_text = meta.get("Rank (AG)", "")
+        if age_text.isdigit():
+            rank_age = int(age_text)
+        elif result and result.get("rankAgeGroup"):
+            rank_age = result["rankAgeGroup"]
+        summaries = detail["summaries"] if detail else []
+        member_splits = []
+        team_splits = []
+        if len(summaries) > 1 and len(summaries) == len(members):
+            member_splits = [
+                {"member": person["display"], "splits": map_splits(raw)}
+                for person, raw in zip(members, summaries)
+            ]
+        elif len(summaries) > 1 and len(summaries) == len(members) + 1:
+            team_splits = map_splits(summaries[0])
+            member_splits = [
+                {"member": person["display"], "splits": map_splits(raw)}
+                for person, raw in zip(members, summaries[1:])
+            ]
+        elif summaries:
+            team_splits = map_splits(summaries[0])
+        scope = "individual" if division in {"Open", "Pro", "Adaptive"} else "team"
+        if scope == "team" and member_splits and not team_splits:
+            # Per-leg splits only. Do not copy them into a shared team total.
+            pass
+        team_name = meta.get("Team Name") or meta.get("Team") or meta.get("Club") or ""
+        listed = (start or result)["display"]
+        member_displays = [person["display"] for person in members]
+        if listed and norm_token(listed) not in {norm_token(name) for name in member_displays}:
+            joined = norm_token(", ".join(member_displays))
+            flipped = norm_token(", ".join(reversed(member_displays)))
+            if norm_token(listed) not in {joined, flipped} and not parse_people(listed):
+                team_name = team_name or listed
+        disqual = meta.get("Disqual Reason", "")
+        status = "finished" if seconds and not disqual else ("disqualified" if disqual else "upcoming")
+        source = (result or start)["sourceUrl"]
+        if result and "content=detail" not in source:
+            source = result["sourceUrl"]
+        entry = {
+            "id": base_id(anchor["idp"]),
+            "status": status,
+            "division": division,
+            "divisionLabel": division_label(division),
+            "category": category,
+            "ageGroup": age,
+            "date": DAYS.get(day, ""),
+            "day": day,
+            "startWave": wave,
+            "bib": bib,
+            "time": format_time(seconds) if seconds else "",
+            "seconds": seconds,
+            "rank": rank,
+            "rankAgeGroup": rank_age,
+            "teamName": team_name,
+            "members": member_displays,
+            "ozwellMembers": [],
+            "claims": claims,
+            "matchKinds": match_kinds,
+            "splitsScope": scope,
+            "splits": team_splits if scope == "individual" or team_splits else [],
+            "memberSplits": member_splits if scope == "team" else [],
+            "disqualified": disqual,
+            "sourceUrl": source.split("&search")[0],
+        }
+        if scope == "team" and team_splits:
+            entry["splits"] = team_splits
+        entries.append(entry)
+
+    # Collapse duplicate scrapes of the same id before judging collisions.
+    merged = {}
+    for entry in entries:
+        current = merged.get(entry["id"])
+        if current is None or (entry["seconds"] and not current["seconds"]):
+            merged[entry["id"]] = entry
+    entries = list(merged.values())
+
+    ambiguous = []
+    grouped = defaultdict(list)
+    for entry in entries:
+        unique_claims = []
+        for name, kind in zip(entry["claims"], entry["matchKinds"]):
+            if name not in unique_claims:
+                unique_claims.append(name)
+        # Prefer exact claims over middle-name claims for the same person.
+        exact = {
+            name
+            for name, kind in zip(entry["claims"], entry["matchKinds"])
+            if kind == "exact"
+        }
+        entry["possible"] = [name for name in unique_claims if name in exact or name not in exact]
+        entry["exactClaims"] = [name for name in unique_claims if name in exact]
+        entry["middleClaims"] = [name for name in unique_claims if name not in exact]
+        for name in entry["exactClaims"] + entry["middleClaims"]:
+            grouped[(name, entry["division"], entry["category"])].append(entry)
+
+    rejected = set()
+    for (name, division, category), group in grouped.items():
+        ids = {entry["id"] for entry in group}
+        if len(ids) <= 1:
+            continue
+        rejected.add((name, division, category))
+        ambiguous.append(
+            {
+                "athlete": name,
+                "division": division,
+                "divisionLabel": division_label(division),
+                "category": category,
+                "reason": "More than one Nashville entry matched this name in the same division and category.",
+                "matches": [
+                    {
+                        "id": entry["id"],
+                        "members": entry["members"],
+                        "teamName": entry["teamName"],
+                        "bib": entry["bib"],
+                        "day": entry["day"],
+                        "startWave": entry["startWave"],
+                        "time": entry["time"],
+                        "sourceUrl": entry["sourceUrl"],
+                    }
+                    for entry in group
+                ],
+            }
+        )
+
+    kept = []
+    for entry in entries:
+        accepted = []
+        for name in entry["exactClaims"]:
+            if (name, entry["division"], entry["category"]) in rejected:
+                continue
+            accepted.append(name)
+        middle_only = []
+        for name in entry["middleClaims"]:
+            if name in accepted or (name, entry["division"], entry["category"]) in rejected:
+                continue
+            # A middle-name match is kept only when this is the athlete's one
+            # entry in the division. Multiple middle-name entries are already
+            # in `rejected`.
+            middle_only.append(name)
+        if not entry["exactClaims"] and middle_only:
+            for name in middle_only:
+                notes.append(
+                    {
+                        "athlete": name,
+                        "display": ", ".join(entry["members"]),
+                        "url": entry["sourceUrl"],
+                        "reason": "Matched on first and last name with an extra middle name. Included because it was the only Nashville entry.",
+                    }
+                )
+            accepted.extend(middle_only)
+        if not accepted:
+            continue
+        entry["ozwellMembers"] = accepted
+        for field in ("claims", "matchKinds", "possible", "exactClaims", "middleClaims"):
+            entry.pop(field, None)
+        kept.append(entry)
+
+    kept.sort(
+        key=lambda entry: (
+            entry["division"],
+            entry["category"],
+            entry["seconds"] is None,
+            entry["seconds"] or 10**9,
+            entry["members"][0] if entry["members"] else "",
+        )
+    )
+
+    payload = {
+        "event": "HYROX Nashville",
+        "venue": "Music City Center",
+        "startDate": "2026-12-09",
+        "endDate": "2026-12-13",
+        "updated": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+        "officialResults": official_flag,
+        "roster": roster,
+        "entries": kept,
+        "ambiguous": ambiguous,
+        "notes": notes,
+        "sources": [
+            "https://results.hyrox.com/",
+            "https://startlist.hyrox.com/",
+        ],
+    }
+    return payload
+
+
+def csv_rows(payload: dict) -> str:
+    lines = ["name,division,category,time,date,age_group,partner,note"]
+
+    def cell(value: str) -> str:
+        value = value or ""
+        if any(ch in value for ch in ",\"\n"):
+            return '"' + value.replace('"', '""') + '"'
+        return value
+
+    division_csv = {
+        "Open": "Open",
+        "Pro": "Pro",
+        "Doubles": "Doubles",
+        "Pro Doubles": "Pro Doubles",
+        "Relay": "Relay",
+        "Adaptive": "Adaptive",
+    }
+    for entry in payload["entries"]:
+        if entry["status"] != "finished":
+            continue
+        members = entry["members"]
+        ozwell = entry["ozwellMembers"]
+        others = [name for name in members if name not in ozwell]
+        if entry["teamName"]:
+            name = entry["teamName"]
+            partner = ", ".join(members)
+        elif len(members) == 1:
+            name = members[0]
+            partner = ""
+        else:
+            name = " & ".join(ozwell or members[:1])
+            partner = ", ".join(others or members[1:])
+        notes = []
+        if entry["rank"]:
+            notes.append(f"Official rank {entry['rank']}")
+        if entry["startWave"]:
+            notes.append(entry["startWave"])
+        if entry["splitsScope"] == "team":
+            notes.append("Team finish")
+        lines.append(
+            ",".join(
+                cell(value)
+                for value in [
+                    name,
+                    division_csv.get(entry["division"], entry["division"]),
+                    entry["category"],
+                    entry["time"],
+                    entry["date"],
+                    entry["ageGroup"],
+                    partner,
+                    "; ".join(notes),
+                ]
+            )
+        )
+    return "\n".join(lines) + "\n"
+
+
+def print_report(payload: dict) -> None:
+    print(f"Updated {payload['updated']}")
+    print(f"Roster: {len(payload['roster'])} athletes")
+    finished = [entry for entry in payload["entries"] if entry["status"] == "finished"]
+    upcoming = [entry for entry in payload["entries"] if entry["status"] != "finished"]
+    print(f"Entries: {len(payload['entries'])} ({len(finished)} finished, {len(upcoming)} upcoming)")
+    print("\nFinished:")
+    if not finished:
+        print("  (none posted yet)")
+    for entry in finished:
+        who = entry["teamName"] or " & ".join(entry["members"])
+        print(
+            f"  {who} — {entry['divisionLabel']}"
+            + (f" {entry['category']}" if entry["category"] else "")
+            + f" {entry['time']}"
+            + (f" rank {entry['rank']}" if entry["rank"] else "")
+            + (f" ({entry['day']})" if entry["day"] else "")
+        )
+    print("\nUpcoming:")
+    seen = set()
+    for entry in upcoming:
+        who = entry["teamName"] or " & ".join(entry["members"])
+        seen.update(entry["ozwellMembers"])
+        wave = f" — {entry['startWave']}" if entry["startWave"] else ""
+        print(
+            f"  {who} — {entry['divisionLabel']}"
+            + (f" {entry['category']}" if entry["category"] else "")
+            + (f" {entry['day']}" if entry["day"] else "")
+            + wave
+        )
+    missing = [
+        name
+        for name in payload["roster"]
+        if not any(name in entry["ozwellMembers"] for entry in payload["entries"])
+    ]
+    print("\nNo Nashville start list or result found:")
+    print("  " + (", ".join(missing) if missing else "(none)"))
+    print("\nAmbiguous matches left out:")
+    if not payload["ambiguous"]:
+        print("  (none)")
+    for item in payload["ambiguous"]:
+        print(f"  {item['athlete']} — {item['divisionLabel']} {item['category']}: {item['reason']}")
+        for match in item["matches"]:
+            label = match["teamName"] or ", ".join(match["members"])
+            print(f"    - {label} bib {match['bib']} {match['time']} {match['sourceUrl']}")
+    if payload["notes"]:
+        print("\nNotes:")
+        for note in payload["notes"]:
+            print(f"  {note}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--cache",
+        type=Path,
+        help="Optional directory for caching fetched pages during a rerun.",
+    )
+    parser.add_argument("--delay", type=float, default=0.05, help="Minimum delay between requests.")
+    args = parser.parse_args()
+    client = Client(args.cache, args.delay)
+    payload = build(client)
+    JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
+    JSON_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    CSV_PATH.write_text(csv_rows(payload), encoding="utf-8")
+    print_report(payload)
+    print(f"\nWrote {JSON_PATH.relative_to(ROOT)} and {CSV_PATH.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

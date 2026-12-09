@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ozwell at HYROX Nashville</title>
-<meta name="claude:search" content="A results board for one gym's members racing HYROX Nashville. Finishes are grouped by division and category and ranked fastest first, with tabs to switch divisions and a search by name. Staff add results one at a time or upload a CSV. Looks like a race-day leaderboard in deep blue with bright blue and red accents.">
+<meta name="claude:search" content="A results board for Ozwell Fitness athletes racing HYROX Nashville. Every tracked athlete is listed, with finish times and split times once they race, including doubles and relay team entries. Results load from a file in the repo. Looks like a race-day leaderboard in deep blue with bright blue and red accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: race-day energy, gym-official and tidy.
    IDEA: the results sheet pinned up after HYROX Nashville: one race, grouped by division, ranked.
-   PICTURE: division tabs over ranked sections, each led by its winner's big time.
+   PICTURE: division tabs over ranked sections, each led by its winner's big time, with splits that open under the row.
    COLOUR+TYPE: Ozwell Dark Blue field, Cool Blue accent, Hot Red only for each group's #1; Jost (Visby CF web stand-in).
    LAYOUT: dark header band with stats, tabs + search, sections of ranked rows; stacks on phones. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1c27);--ink:light-dark(#294359,#e8f0ee);--soft:light-dark(#747E81,#a9b6b9);--line:light-dark(#D5E1DD,#24384a);--card:light-dark(#f6f9f8,#162836);--cool:#00ADC9;--red:#EF3755}
@@ -21,7 +21,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,"Century
 button,input,select{font:inherit;font-size:16px}
 .btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;cursor:pointer}
 .btn.pri{background:var(--cool);border-color:var(--cool);color:#0f1c27;font-weight:700}
-.btn:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible,summary:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+a{color:var(--cool)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -34,23 +35,27 @@ button,input,select{font:inherit;font-size:16px}
 .hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
 .hero p{margin:0;color:#D5E1DD}
 .stats{display:flex;flex-wrap:wrap;gap:12px 44px;margin-top:26px}
+#fastest{display:contents}
 .stat b{display:block;font-size:clamp(28px,4vw,40px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat span{font-size:14px;color:#D5E1DD}
+.stat.fast{max-width:18rem}
+.stat.fast b{font-size:clamp(22px,3vw,32px)}
 </style>
 <header class="hero band"><div class="wrap">
   <h1>Ozwell at HYROX Nashville</h1>
   <p>Music City Center · December 9–13, 2026</p>
-  <div class="stats">
+  <div class="stats" id="statRow">
     <div class="stat"><b id="sRes">–</b><span>finishes posted</span></div>
     <div class="stat"><b id="sAth">–</b><span>Ozwell athletes</span></div>
     <div class="stat"><b id="sDiv">–</b><span>divisions raced</span></div>
-    <div class="stat"><b id="sBest">–</b><span id="sBestL">fastest finish</span></div>
+    <div id="fastest"></div>
   </div>
 </div></header>
 
 <style>
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .top input[type=search]{flex:1 1 220px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.lede{margin:-4px 0 14px;font-size:14px;color:var(--soft)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:22px;border-bottom:2px solid var(--line)}
 .tab{all:unset;cursor:pointer;padding:10px 14px;min-height:24px;border-radius:10px 10px 0 0;font-weight:500;white-space:nowrap;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-2px}
 .tab[aria-selected=true]{color:var(--ink);border-color:var(--cool)}
@@ -60,13 +65,29 @@ button,input,select{font:inherit;font-size:16px}
 .gh h2{font-size:22px;margin:0;font-weight:700}.gh span{color:var(--soft);font-size:14px}
 .r{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
 .rk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card);border:1px solid var(--line);font-size:15px}
-.r:first-of-type .rk{background:var(--red);border-color:var(--red);color:#fff}
+.rk.win{background:var(--red);border-color:var(--red);color:#fff}
+.rk.wait{color:var(--soft);font-weight:500}
 .nm{font-weight:500}.sub{display:block;font-size:13px;color:var(--soft)}
 .tm{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.tm.wait{font-size:14px;font-weight:500;color:var(--soft);white-space:normal;max-width:7.5rem}
 .act{white-space:nowrap}.act button{all:unset;cursor:pointer;color:var(--soft);font-size:14px;padding:10px 6px}
 .act button:hover,.act button:focus-visible{color:var(--cool)}
+.splits{margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px 12px}
+.splits summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--cool);list-style:none}
+.splits summary::-webkit-details-marker{display:none}
+.splits summary::before{content:"";width:8px;height:8px;margin-right:10px;border-right:2px solid var(--cool);border-bottom:2px solid var(--cool);transform:rotate(-45deg);flex:none}
+.splits[open] summary::before{transform:rotate(45deg);margin-top:-4px}
+.teamnote{font-size:13px;color:var(--soft);margin:0 0 8px}
+.sp-cols{display:grid;grid-template-columns:1fr;gap:0 28px}
+.sp-h{font-size:14px;font-weight:700;margin:14px 0 2px}
+.sp-table{width:100%;border-collapse:collapse}
+.sp-table td{padding:7px 2px;border-top:1px solid var(--line);font-size:14px}
+.sp-table td.t,.sp-table td.p{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-table td.p{color:var(--soft);width:3rem}
+.sp-foot{margin:10px 0 0;font-size:13px;color:var(--soft)}
 .empty{padding:48px 20px;text-align:center;border:2px dashed var(--line);border-radius:16px;color:var(--soft)}
 .empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+@media(min-width:800px){.sp-cols{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.r{grid-template-columns:40px minmax(0,1fr) auto}.act{grid-column:2/-1}.tm{font-size:18px}}
 </style>
 <main class="band"><div class="wrap">
@@ -75,6 +96,7 @@ button,input,select{font:inherit;font-size:16px}
     <button class="btn" id="impBtn" hidden>Upload CSV</button>
     <button class="btn pri" id="addBtn" hidden>Add result</button>
   </div>
+  <p class="lede" id="lede">Finish times and splits load from the official HYROX start list and results for Nashville.</p>
   <div class="tabs" id="tabs" role="tablist" hidden></div>
   <div id="msg" class="empty">Loading results…</div>
   <div id="groups"></div>
@@ -99,7 +121,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
   <h3 id="addT">Add a result</h3>
   <div class="f">
     <label class="full">Member name<input id="iName" autocomplete="off"></label>
-    <label>Division<select id="iDiv"><option>Open</option><option>Pro</option><option>Doubles</option><option>Relay</option><option>Adaptive</option></select></label>
+    <label>Division<select id="iDiv"><option>Open</option><option>Pro</option><option>Doubles</option><option>Pro Doubles</option><option>Relay</option><option>Adaptive</option></select></label>
     <label>Category<select id="iCat"><option>Women</option><option>Men</option><option>Mixed</option></select></label>
     <label>Finish time<input id="iTime" placeholder="1:12:45" inputmode="numeric"><small>h:mm:ss or mm:ss</small></label>
     <label>Race day<select id="iDay"><option value="">Not sure</option></select></label>
@@ -129,35 +151,127 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAYS=[['2026-12-09','Wed, Dec 9'],['2026-12-10','Thu, Dec 10'],['2026-12-11','Fri, Dec 11'],['2026-12-12','Sat, Dec 12'],['2026-12-13','Sun, Dec 13']];
 const dayL=d=>(DAYS.find(x=>x[0]===d)||[])[1]||'';
-const DIVS=['Open','Pro','Doubles','Relay','Adaptive'],CATS=['Women','Men','Mixed'];
+const DIVS=['Open','Pro','Doubles','Pro Doubles','Relay','Adaptive'],CATS=['Women','Men','Mixed'];
+const DIV_LABEL={Open:'Singles Open',Pro:'Singles Pro',Doubles:'Doubles','Pro Doubles':'Pro Doubles',Relay:'Relay',Adaptive:'Adaptive'};
+const TAB_LABEL={All:'All',Open:'Open',Pro:'Pro',Doubles:'Doubles','Pro Doubles':'Pro Doubles',Relay:'Relay',Adaptive:'Adaptive'};
 const parseT=s=>{s=String(s||'').trim();if(!/^\d{1,3}(:\d{1,2}){1,2}$/.test(s))return null;const p=s.split(':').map(Number);if(p.slice(1).some(x=>x>59))return null;const v=p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1];return v>0?v:null};
 const fmtT=v=>{const h=Math.floor(v/3600),m=Math.floor(v%3600/60),s=v%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
 const normD=s=>{s=String(s||'').trim();let m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/.exec(s);if(m){const y=!m[3]?'2026':m[3].length===2?'20'+m[3]:m[3];return y+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0')}return ''};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 $('iDay').innerHTML+=DAYS.map(d=>'<option value="'+d[0]+'">'+d[1]+'</option>').join('');
 
-let all=[],db=null,canWrite=false,tab='All',editId=null,pending=[];
+let entries=[],roster=[],showRoster=false,db=null,canWrite=false,tab='All',editId=null,pending=[],official=null;
+
+const finished=e=>e.status==='finished'&&typeof e.seconds==='number'&&e.seconds>0;
+function titleOf(e){
+  if(e.teamName)return e.teamName;
+  const names=(e.members||[]).filter(Boolean);
+  if(names.length>2)return names.join(', ');
+  return names.join(' & ');
+}
+const waveMin=e=>{const m=/^(\d{1,2}):(\d{2})/.exec(e.startWave||'');return m?(+m[1])*60+(+m[2]):9999};
+function peopleOf(e){
+  const names=[...(e.members||[]),...(e.ozwellMembers||[])];
+  if(e.teamName)names.push(e.teamName);
+  if(e.partner)names.push(e.partner);
+  return names;
+}
+
+function splitTable(splits){
+  if(!splits||!splits.length)return '';
+  return '<table class="sp-table"><tbody>'+splits.map(s=>'<tr><td>'+esc(s.label)+'</td><td class="t">'+(s.time?esc(s.time):'–')+'</td><td class="p">'+(s.place?esc(s.place):'')+'</td></tr>').join('')+'</tbody></table>';
+}
+function splitGrid(splits){
+  if(!splits||!splits.length)return '';
+  const mid=Math.ceil(splits.length/2);
+  return '<div class="sp-cols"><div>'+splitTable(splits.slice(0,mid))+'</div><div>'+splitTable(splits.slice(mid))+'</div></div>';
+}
+function splitPanel(e){
+  const team=e.splitsScope==='team';
+  const hasTeam=e.splits&&e.splits.length;
+  const legs=(e.memberSplits||[]).filter(m=>m.splits&&m.splits.length);
+  if(!hasTeam&&!legs.length)return '';
+  const notes=[];
+  if(team&&hasTeam)notes.push('Team splits. These times belong to the whole team, not one athlete.');
+  if(team&&legs.length)notes.push(hasTeam?'Member or leg splits, where the official result published them.':'Leg splits for each member.');
+  if(official===false)notes.push('Still unofficial on the HYROX timing page.');
+  const body=(notes.length?'<p class="teamnote">'+notes.map(esc).join(' ')+'</p>':'')
+    +(hasTeam?splitGrid(e.splits):'')
+    +legs.map(m=>'<h3 class="sp-h">'+esc(m.member)+'</h3>'+splitGrid(m.splits)).join('')
+    +'<p class="sp-foot">'
+    +[e.bib&&'Bib '+esc(e.bib),e.startWave&&esc(e.startWave),e.sourceUrl&&'<a href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener">Official timing page</a>'].filter(Boolean).join(' · ')
+    +'</p>';
+  return '<details class="splits"><summary>'+(team?'Team splits':'Splits')+'</summary>'+body+'</details>';
+}
 
 function render(){
-  const athletes=new Set();all.forEach(r=>{athletes.add(r.name.toLowerCase());if(r.partner)r.partner.split(/,|&| and /).forEach(p=>p.trim()&&athletes.add(p.trim().toLowerCase()))});
-  $('sRes').textContent=all.length;$('sAth').textContent=athletes.size;
-  $('sDiv').textContent=new Set(all.map(r=>r.division+r.category)).size;
-  const solo=all.filter(r=>r.division==='Open'||r.division==='Pro');const best=(solo.length?solo:all).reduce((a,b)=>!a||b.time<a.time?b:a,null);
-  $('sBest').textContent=best?fmtT(best.time):'–';$('sBestL').textContent=best?'fastest finish · '+best.name:'fastest finish';
-  // tabs
-  const present=DIVS.filter(d=>all.some(r=>r.division===d));if(tab!=='All'&&!present.includes(tab))tab='All';
-  $('tabs').hidden=!all.length;
-  $('tabs').innerHTML=['All',...present].map(d=>'<button class="tab" role="tab" aria-selected="'+(d===tab)+'" data-t="'+d+'">'+d+'<small>'+(d==='All'?all.length:all.filter(r=>r.division===d).length)+'</small></button>').join('');
-  // groups
+  const race=entries.filter(e=>!e.placeholder);
+  const done=race.filter(finished);
+  const athletes=new Set();
+  done.forEach(e=>(e.ozwellMembers&&e.ozwellMembers.length?e.ozwellMembers:e.members||[]).forEach(n=>n&&athletes.add(norm(n))));
+  $('sRes').textContent=done.length;
+  $('sAth').textContent=athletes.size;
+  $('sDiv').textContent=new Set(done.map(e=>e.division+'|'+(e.category||''))).size;
+  const byDiv=[];
+  DIVS.forEach(d=>{
+    const pool=done.filter(e=>e.division===d);
+    if(!pool.length)return;
+    const best=pool.reduce((a,b)=>b.seconds<a.seconds?b:a);
+    byDiv.push('<div class="stat fast"><b>'+fmtT(best.seconds)+'</b><span>fastest '+esc(DIV_LABEL[d]||d)+' · '+esc(titleOf(best))+'</span></div>');
+  });
+  $('fastest').innerHTML=byDiv.length?byDiv.join(''):'<div class="stat"><b>–</b><span>fastest finish</span></div>';
+  if(official===false)$('lede').textContent='Finish times and splits are from the official HYROX pages for Nashville. Times are still unofficial while the race is in progress.';
+
+  const present=DIVS.filter(d=>race.some(e=>e.division===d));
+  if(tab!=='All'&&!present.includes(tab))tab='All';
+  const tabCounts=d=>d==='All'?race.length:race.filter(e=>e.division===d).length;
+  $('tabs').hidden=!race.length&&!(showRoster&&roster.length);
+  $('tabs').innerHTML=['All',...present].map(d=>'<button class="tab" role="tab" aria-selected="'+(d===tab)+'" data-t="'+esc(d)+'">'+esc(TAB_LABEL[d]||d)+'<small>'+tabCounts(d)+'</small></button>').join('');
+
   const q=$('q').value.trim().toLowerCase();
-  const list=all.filter(r=>(tab==='All'||r.division===tab));
-  const groups=[];for(const d of DIVS)for(const c of CATS){const g=list.filter(r=>r.division===d&&r.category===c).sort((a,b)=>a.time-b.time);if(g.length)groups.push({d,c,g})}
-  let shown=0;
-  $('groups').innerHTML=groups.map(({d,c,g})=>{const rows=g.map((r,i)=>({r,i})).filter(({r})=>!q||[r.name,r.partner,r.note].join(' ').toLowerCase().includes(q));if(!rows.length)return'';shown+=rows.length;
-    return '<section class="grp"><div class="gh"><h2>'+d+' · '+c+'</h2><span>'+g.length+(g.length===1?' finisher':' finishers')+'</span></div>'+rows.map(({r,i})=>'<div class="r"><span class="rk">'+(i+1)+'</span><div><span class="nm">'+esc(r.name)+(r.partner?' & '+esc(r.partner):'')+'</span><span class="sub">'+[dayL(r.date),r.ageGroup&&'Age '+esc(r.ageGroup),esc(r.note)].filter(Boolean).join(' · ')+'</span></div><span class="tm">'+fmtT(r.time)+'</span>'+(canWrite?'<span class="act"><button data-e="'+esc(r.id)+'">Edit</button><button data-d="'+esc(r.id)+'">Delete</button></span>':'<span></span>')+'</div>').join('')+'</section>'}).join('');
-  if(!all.length){$('msg').hidden=false;$('msg').innerHTML='<b>No Nashville results yet</b>'+(canWrite?'Add a member\'s finish as results come in, or upload a CSV.':'Results will show here as Ozwell members finish.')}
+  const hit=(e,extra)=>!q||[titleOf(e),...(peopleOf(e)),e.note,e.startWave,extra].join(' ').toLowerCase().includes(q);
+  const list=race.filter(e=>(tab==='All'||e.division===tab)&&hit(e));
+  const groups=[];
+  for(const d of DIVS)for(const c of ['',...CATS]){
+    const g=list.filter(e=>e.division===d&&(e.category||'')===c);
+    if(!g.length)continue;
+    const fin=g.filter(finished).sort((a,b)=>a.seconds-b.seconds);
+    const rest=g.filter(e=>!finished(e)).sort((a,b)=>waveMin(a)-waveMin(b)||titleOf(a).localeCompare(titleOf(b)));
+    groups.push({d,c,rows:fin.concat(rest),fin:fin.length});
+  }
+  let shown=groups.reduce((n,g)=>n+g.rows.length,0);
+  const html=groups.map(({d,c,rows,fin})=>{
+    const label=(DIV_LABEL[d]||d)+(c?' · '+c:'');
+    const count=fin?(fin+(fin===1?' finish':' finishes')):'On the start list';
+    return '<section class="grp"><div class="gh"><h2>'+esc(label)+'</h2><span>'+count+'</span></div>'
+      +rows.map((e,i)=>{
+        const place=finished(e)?finIndex(rows,e):null;
+        const sub=[dayL(e.date)||e.day,e.ageGroup&&'Age '+e.ageGroup,e.teamName&&(e.members||[]).join(', '),!e.teamName&&e.partner,e.rank&&'Official rank '+e.rank+(e.rankAgeGroup?' · AG '+e.rankAgeGroup:''),!finished(e)&&e.startWave,e.status==='disqualified'&&'Disqualified',e.note].filter(Boolean).join(' · ');
+        const time=finished(e)?fmtT(e.seconds):e.status==='disqualified'?'DQ':e.placeholder?'Not raced yet':'Upcoming';
+        const wait=!finished(e);
+        return '<article><div class="r"><span class="rk'+(place===1?' win':'')+(wait?' wait':'')+'">'+(place||'–')+'</span><div><span class="nm">'+esc(titleOf(e))+'</span>'+(sub?'<span class="sub">'+esc(sub)+'</span>':'')+'</div><span class="tm'+(wait?' wait':'')+'">'+esc(time)+'</span>'
+          +(canWrite&&e.editable?'<span class="act"><button data-e="'+esc(e.id)+'">Edit</button><button data-d="'+esc(e.id)+'">Delete</button></span>':'')
+          +'</div>'+splitPanel(e)+'</article>';
+      }).join('')+'</section>';
+  }).join('');
+
+  const scheduled=new Set();
+  race.forEach(e=>(e.ozwellMembers||[]).forEach(n=>scheduled.add(norm(n))));
+  const waiting=showRoster?roster.filter(n=>!scheduled.has(norm(n))&&(!q||n.toLowerCase().includes(q))):[];
+  const waitHtml=(tab==='All'&&waiting.length)?'<section class="grp"><div class="gh"><h2>Not raced yet</h2><span>'+waiting.length+(waiting.length===1?' athlete':' athletes')+'</span></div>'
+    +waiting.map(n=>'<article><div class="r"><span class="rk wait">–</span><div><span class="nm">'+esc(n)+'</span><span class="sub">No Nashville start list or result yet</span></div><span class="tm wait">Not raced yet</span></div></article>').join('')
+    +'</section>':'';
+  if(waitHtml)shown+=waiting.length;
+  $('groups').innerHTML=html+waitHtml;
+  if(!race.length&&!waiting.length){$('msg').hidden=false;$('msg').innerHTML='<b>No Nashville results yet</b>'+(canWrite?'Add a member\'s finish as results come in, or upload a CSV.':'Results will show here as Ozwell members finish.')}
   else if(!shown){$('msg').hidden=false;$('msg').innerHTML='<b>No matches</b>Try a different name or division.'}
   else $('msg').hidden=true;
+}
+function finIndex(rows,e){
+  let n=0;
+  for(const row of rows){if(!finished(row))continue;n++;if(row===e)return n;}
+  return null;
 }
 $('q').addEventListener('input',render);
 $('tabs').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;render()}});
@@ -168,10 +282,10 @@ const close=()=>{$('ovAdd').hidden=true;$('ovImp').hidden=true};
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)close()}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-function fill(r){$('iName').value=r?.name||'';$('iDiv').value=r?.division||(tab!=='All'?tab:'Open');$('iCat').value=r?.category||'Women';$('iTime').value=r?fmtT(r.time):'';$('iDay').value=r?.date&&dayL(r.date)?r.date:'';$('iAge').value=r?.ageGroup||'';$('iPartner').value=r?.partner||'';$('iNote').value=r?.note||'';$('addErr').textContent=''}
+function fill(r){$('iName').value=r?.members?.[0]||r?.name||'';$('iDiv').value=r?.division||(tab!=='All'?tab:'Open');$('iCat').value=r?.category||'Women';$('iTime').value=r&&r.seconds?fmtT(r.seconds):'';$('iDay').value=r?.date&&dayL(r.date)?r.date:'';$('iAge').value=r?.ageGroup||'';$('iPartner').value=r?.partner||'';$('iNote').value=r?.note||'';$('addErr').textContent=''}
 $('addBtn').addEventListener('click',()=>{editId=null;fill(null);$('addT').textContent='Add a result';open('ovAdd')});
 $('groups').addEventListener('click',async e=>{const ed=e.target.dataset.e,dl=e.target.dataset.d;
-  if(ed){editId=ed;fill(all.find(x=>x.id===ed));$('addT').textContent='Edit result';open('ovAdd')}
+  if(ed){editId=ed;fill(entries.find(x=>x.id===ed));$('addT').textContent='Edit result';open('ovAdd')}
   if(dl){if(e.target.textContent!=='Confirm?'){e.target.textContent='Confirm?';setTimeout(()=>{e.target.textContent='Delete'},3000);return}
     try{await db.collection('results').doc(dl).delete()}catch(err){e.target.textContent='Couldn\'t delete'}}});
 $('fAdd').addEventListener('submit',async e=>{e.preventDefault();
@@ -194,8 +308,18 @@ function readCSV(text){
   const bad=[],ok=[];
   rows.slice(1).forEach((r,i)=>{const g=k=>C[k]>=0?(r[C[k]]||'').trim():'';const t=parseT(g('time'));
     if(!g('name')||!t){bad.push(i+2);return}
-    ok.push({name:g('name'),event:'HYROX Nashville',date:normD(g('date')),division:pick(g('division'),DIVS,'Open'),category:pick(g('category'),['Women','Men','Mixed','Female','Male'],'Women').replace('Female','Women').replace('Male','Men'),time:t,ageGroup:g('age'),partner:g('partner'),note:g('note')})});
+    const division=pick(g('division'),DIVS,'Open');
+    const category=pick(g('category'),['Women','Men','Mixed','Female','Male'],'Women').replace('Female','Women').replace('Male','Men');
+    ok.push({name:g('name'),event:'HYROX Nashville',date:normD(g('date')),division,category,time:t,ageGroup:g('age'),partner:g('partner'),note:g('note')})});
   return{ok,bad};
+}
+function csvEntry(r,i){
+  const members=[r.name].concat(r.partner?r.partner.split(/,|&| and /).map(s=>s.trim()).filter(Boolean):[]);
+  return {id:'csv'+i,status:'finished',division:r.division,category:r.category,ageGroup:r.ageGroup||'',date:r.date||'',day:'',startWave:'',bib:'',seconds:r.time,rank:null,rankAgeGroup:null,teamName:'',members,ozwellMembers:[r.name],partner:r.partner||'',splitsScope:members.length>1?'team':'individual',splits:[],memberSplits:[],note:r.note||'',sourceUrl:'',placeholder:false,editable:false};
+}
+function covered(entry,row){
+  const names=peopleOf(entry).map(norm);
+  return names.includes(norm(row.name))&&entry.division===row.division&&(entry.category||'')===(row.category||'');
 }
 $('impBtn').addEventListener('click',()=>{pending=[];$('impInfo').textContent='';$('impErr').textContent='';$('impGo').hidden=true;$('file').value='';open('ovImp')});
 $('cpTpl').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('tpl').textContent);$('cpTpl').textContent='Copied'}catch(e){$('cpTpl').textContent='Select the text above to copy'}});
@@ -209,18 +333,37 @@ $('impGo').addEventListener('click',async()=>{$('impGo').disabled=true;let n=0;
   if(n===pending.length){$('impInfo').textContent='Imported '+n+' results.';pending=[];$('impGo').hidden=true}
   $('impGo').disabled=false});
 
+function fromDb(d){
+  const data=d.data();
+  const partner=data.partner||'';
+  const members=[data.name].concat(partner?partner.split(/,|&| and /).map(s=>s.trim()).filter(Boolean):[]);
+  return {id:d.id,status:'finished',division:data.division||'Open',category:data.category||'',ageGroup:data.ageGroup||'',date:data.date||'',day:'',startWave:'',bib:'',seconds:data.time,rank:null,rankAgeGroup:null,teamName:'',members,ozwellMembers:[data.name],partner,splitsScope:members.length>1?'team':'individual',splits:[],memberSplits:[],note:data.note||'',sourceUrl:'',placeholder:false,editable:true};
+}
+
 // data
 (async()=>{
-  // Outside Claude (GitHub Pages, the Command Center): read-only, fed by results.csv beside this page
+  // GitHub Pages and any static host: the committed data file is the board.
   if(typeof window.claude==='undefined'){
-    try{const r=await fetch('results.csv',{cache:'no-store'});if(!r.ok)throw 0;const res=readCSV(await r.text());all=(res.ok||[]).map((x,i)=>({id:'r'+i,...x}))}catch(e){}
-    render();return}
-  const timer=setTimeout(()=>{if(!all.length)$('msg').innerHTML='<b>Still loading…</b>Check your connection or sign in to Claude.'},10000);
+    let data=null,csvRows=[];
+    try{const r=await fetch('data/results.json',{cache:'no-store'});if(r.ok)data=await r.json()}catch(e){}
+    try{const r=await fetch('results.csv',{cache:'no-store'});if(r.ok){const res=readCSV(await r.text());csvRows=res.ok||[]}}catch(e){}
+    if(data&&Array.isArray(data.entries)){
+      roster=Array.isArray(data.roster)?data.roster:[];
+      showRoster=true;
+      official=data.officialResults;
+      entries=data.entries.map(e=>({placeholder:false,editable:false,memberSplits:[],splits:[],members:[],ozwellMembers:[],...e}));
+      csvRows.forEach((row,i)=>{if(!entries.some(e=>covered(e,row)))entries.push(csvEntry(row,i))});
+    }else{
+      entries=csvRows.map(csvEntry);
+    }
+    render();
+    return}
+  const timer=setTimeout(()=>{if(!entries.length)$('msg').innerHTML='<b>Still loading…</b>Check your connection or sign in to Claude.'},10000);
   db=await claude.use('db');const user=await claude.use('user');
   if(!db){clearTimeout(timer);$('msg').innerHTML='<b>Sign in to see results</b>This board keeps results in a shared list that needs a signed-in Claude account.';return}
   const cw=user?await user.can('data.write'):null;canWrite=cw!==false;
   $('addBtn').hidden=$('impBtn').hidden=!canWrite;
-  db.collection('results').onSnapshot(s=>{clearTimeout(timer);all=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.name&&typeof r.time==='number');render()},
+  db.collection('results').onSnapshot(s=>{clearTimeout(timer);entries=s.docs.map(fromDb).filter(e=>e.members[0]&&typeof e.seconds==='number');render()},
     err=>{clearTimeout(timer);$('msg').innerHTML='<b>Couldn\'t load results</b>Refresh the page to try again.'});
 })();
 }

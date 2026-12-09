@@ -1,0 +1,701 @@
+{
+  "event": "HYROX Nashville",
+  "venue": "Music City Center",
+  "startDate": "2026-12-09",
+  "endDate": "2026-12-13",
+  "updated": "2026-12-09T17:45:54+00:00",
+  "officialResults": false,
+  "roster": [
+    "Felicity Stewart",
+    "Lauren Littell",
+    "Tyler Shorter",
+    "Cooper Robinson",
+    "Gina Love",
+    "Cassity Clay",
+    "Amanda Grom",
+    "Heather Hunt",
+    "Ireland Helrigel",
+    "Anthony Lazzara",
+    "Molly Frankum",
+    "Nathan Hermon",
+    "Kylie Schmink",
+    "Stephanie Barrientos",
+    "Stacey Weimer",
+    "Cheyenn Wright",
+    "Tricia Godfrey",
+    "Casey Godfrey"
+  ],
+  "entries": [
+    {
+      "id": "LR3MS4JI600A6C",
+      "status": "upcoming",
+      "division": "Doubles",
+      "divisionLabel": "Doubles",
+      "category": "Men",
+      "ageGroup": "25-29",
+      "date": "2026-12-10",
+      "day": "Thursday",
+      "startWave": "11:00 HYROX DOUBLES MEN",
+      "bib": "110006",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Austin Whittington",
+        "Nathan Hermon"
+      ],
+      "ozwellMembers": [
+        "Nathan Hermon"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI600A6C&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI5FD153",
+      "status": "upcoming",
+      "division": "Doubles",
+      "divisionLabel": "Doubles",
+      "category": "Men",
+      "ageGroup": "30-34",
+      "date": "2026-12-09",
+      "day": "Wednesday",
+      "startWave": "11:10 HYROX DOUBLES MEN",
+      "bib": "111017",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Kayne Root",
+        "Cooper Robinson"
+      ],
+      "ozwellMembers": [
+        "Cooper Robinson"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FD153&lang=EN_CAP&event=HD_LR3MS4JI1A83&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI606523",
+      "status": "upcoming",
+      "division": "Doubles",
+      "divisionLabel": "Doubles",
+      "category": "Mixed",
+      "ageGroup": "40-44",
+      "date": "2026-12-10",
+      "day": "Thursday",
+      "startWave": "19:20 HYROX DOUBLES MIXED",
+      "bib": "192042",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Casey Godfrey",
+        "Tricia Godfrey"
+      ],
+      "ozwellMembers": [
+        "Casey Godfrey",
+        "Tricia Godfrey"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI606523&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI5FFAD5",
+      "status": "upcoming",
+      "division": "Doubles",
+      "divisionLabel": "Doubles",
+      "category": "Mixed",
+      "ageGroup": "30-34",
+      "date": "2026-12-10",
+      "day": "Thursday",
+      "startWave": "20:10 HYROX DOUBLES MIXED",
+      "bib": "201023",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Gina Love",
+        "Connor Love"
+      ],
+      "ozwellMembers": [
+        "Gina Love"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFAD5&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI606318",
+      "status": "upcoming",
+      "division": "Doubles",
+      "divisionLabel": "Doubles",
+      "category": "Women",
+      "ageGroup": "25-29",
+      "date": "2026-12-11",
+      "day": "Friday",
+      "startWave": "15:50 HYROX DOUBLES WOMEN",
+      "bib": "155040",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Amanda Coons",
+        "Lauren Littell"
+      ],
+      "ozwellMembers": [
+        "Lauren Littell"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI606318&lang=EN_CAP&event=HD_LR3MS4JI1A85&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI5FE349",
+      "status": "upcoming",
+      "division": "Doubles",
+      "divisionLabel": "Doubles",
+      "category": "Women",
+      "ageGroup": "35-39",
+      "date": "2026-12-13",
+      "day": "Sunday",
+      "startWave": "9:20 HYROX DOUBLES WOMEN",
+      "bib": "92023",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Courtney Walsh",
+        "Amanda Grom"
+      ],
+      "ozwellMembers": [
+        "Amanda Grom"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FE349&lang=EN_CAP&event=HD_LR3MS4JI1A87&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI5FF4B3",
+      "status": "upcoming",
+      "division": "Doubles",
+      "divisionLabel": "Doubles",
+      "category": "Women",
+      "ageGroup": "30-34",
+      "date": "2026-12-11",
+      "day": "Friday",
+      "startWave": "16:50 HYROX DOUBLES WOMEN",
+      "bib": "165041",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Ireland Helrigel",
+        "Molly Frankum"
+      ],
+      "ozwellMembers": [
+        "Ireland Helrigel",
+        "Molly Frankum"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FF4B3&lang=EN_CAP&event=HD_LR3MS4JI1A85&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI5FFB94",
+      "status": "upcoming",
+      "division": "Doubles",
+      "divisionLabel": "Doubles",
+      "category": "Women",
+      "ageGroup": "35-39",
+      "date": "2026-12-13",
+      "day": "Sunday",
+      "startWave": "8:20 HYROX DOUBLES WOMEN",
+      "bib": "82020",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Kylie Schmink",
+        "Cassity Clay"
+      ],
+      "ozwellMembers": [
+        "Kylie Schmink",
+        "Cassity Clay"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFB94&lang=EN_CAP&event=HD_LR3MS4JI1A87&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI5FFFE7",
+      "status": "upcoming",
+      "division": "Doubles",
+      "divisionLabel": "Doubles",
+      "category": "Women",
+      "ageGroup": "30-34",
+      "date": "2026-12-10",
+      "day": "Thursday",
+      "startWave": "12:50 HYROX DOUBLES WOMEN",
+      "bib": "125041",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Meagan Morgan",
+        "Felicity Stewart"
+      ],
+      "ozwellMembers": [
+        "Felicity Stewart"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFFE7&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI5FF964",
+      "status": "finished",
+      "division": "Open",
+      "divisionLabel": "Singles Open",
+      "category": "Men",
+      "ageGroup": "25-29",
+      "date": "2026-12-09",
+      "day": "Wednesday",
+      "startWave": "8:30 HYROX MEN",
+      "bib": "83034",
+      "time": "1:15:30",
+      "seconds": 4530,
+      "rank": 70,
+      "rankAgeGroup": 18,
+      "teamName": "",
+      "members": [
+        "Nathan Hermon"
+      ],
+      "ozwellMembers": [
+        "Nathan Hermon"
+      ],
+      "splitsScope": "individual",
+      "splits": [
+        {
+          "key": "run1",
+          "label": "Run 1",
+          "time": "4:40",
+          "seconds": 280,
+          "place": null
+        },
+        {
+          "key": "skiErg",
+          "label": "SkiErg",
+          "time": "4:14",
+          "seconds": 254,
+          "place": 9
+        },
+        {
+          "key": "run2",
+          "label": "Run 2",
+          "time": "4:34",
+          "seconds": 274,
+          "place": null
+        },
+        {
+          "key": "sledPush",
+          "label": "Sled Push",
+          "time": "2:29",
+          "seconds": 149,
+          "place": 16
+        },
+        {
+          "key": "run3",
+          "label": "Run 3",
+          "time": "5:06",
+          "seconds": 306,
+          "place": null
+        },
+        {
+          "key": "sledPull",
+          "label": "Sled Pull",
+          "time": "3:55",
+          "seconds": 235,
+          "place": 18
+        },
+        {
+          "key": "run4",
+          "label": "Run 4",
+          "time": "4:50",
+          "seconds": 290,
+          "place": null
+        },
+        {
+          "key": "burpeeBroadJumps",
+          "label": "Burpee Broad Jumps",
+          "time": "5:00",
+          "seconds": 300,
+          "place": 28
+        },
+        {
+          "key": "run5",
+          "label": "Run 5",
+          "time": "5:06",
+          "seconds": 306,
+          "place": null
+        },
+        {
+          "key": "rowing",
+          "label": "Rowing",
+          "time": "4:22",
+          "seconds": 262,
+          "place": 5
+        },
+        {
+          "key": "run6",
+          "label": "Run 6",
+          "time": "4:43",
+          "seconds": 283,
+          "place": null
+        },
+        {
+          "key": "farmersCarry",
+          "label": "Farmers Carry",
+          "time": "2:10",
+          "seconds": 130,
+          "place": 39
+        },
+        {
+          "key": "run7",
+          "label": "Run 7",
+          "time": "4:29",
+          "seconds": 269,
+          "place": null
+        },
+        {
+          "key": "sandbagLunges",
+          "label": "Sandbag Lunges",
+          "time": "4:41",
+          "seconds": 281,
+          "place": 23
+        },
+        {
+          "key": "run8",
+          "label": "Run 8",
+          "time": "4:53",
+          "seconds": 293,
+          "place": null
+        },
+        {
+          "key": "wallBalls",
+          "label": "Wall Balls",
+          "time": "5:19",
+          "seconds": 319,
+          "place": 14
+        },
+        {
+          "key": "roxzone",
+          "label": "Roxzone",
+          "time": "5:06",
+          "seconds": 306,
+          "place": null
+        },
+        {
+          "key": "runTotal",
+          "label": "Run total",
+          "time": "38:18",
+          "seconds": 2298,
+          "place": 19
+        },
+        {
+          "key": "bestRunLap",
+          "label": "Best run lap",
+          "time": "4:29",
+          "seconds": 269,
+          "place": 24
+        }
+      ],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://results.hyrox.com/season-9/?content=detail&fpid=list&pid=list&idp=LR3MS4JI5FF964_BNA&lang=EN_CAP&event=H_BNA26_OVERALL&num_results=100&pidp=ranking_nav"
+    },
+    {
+      "id": "LR3MS4JI5FDA9F",
+      "status": "upcoming",
+      "division": "Open",
+      "divisionLabel": "Singles Open",
+      "category": "Women",
+      "ageGroup": "30-34",
+      "date": "2026-12-09",
+      "day": "Wednesday",
+      "startWave": "15:50 HYROX WOMEN",
+      "bib": "155011",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Cheyenn Wright"
+      ],
+      "ozwellMembers": [
+        "Cheyenn Wright"
+      ],
+      "splitsScope": "individual",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FDA9F&lang=EN_CAP&event=H_LR3MS4JI1A83&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI5FE88A",
+      "status": "upcoming",
+      "division": "Open",
+      "divisionLabel": "Singles Open",
+      "category": "Women",
+      "ageGroup": "30-34",
+      "date": "2026-12-10",
+      "day": "Thursday",
+      "startWave": "17:20 HYROX WOMEN",
+      "bib": "172030",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Heather Hunt"
+      ],
+      "ozwellMembers": [
+        "Heather Hunt"
+      ],
+      "splitsScope": "individual",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FE88A&lang=EN_CAP&event=H_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI5FE2BB",
+      "status": "upcoming",
+      "division": "Open",
+      "divisionLabel": "Singles Open",
+      "category": "Women",
+      "ageGroup": "45-49",
+      "date": "2026-12-10",
+      "day": "Thursday",
+      "startWave": "16:50 HYROX WOMEN",
+      "bib": "165035",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Stephanie Barrientos"
+      ],
+      "ozwellMembers": [
+        "Stephanie Barrientos"
+      ],
+      "splitsScope": "individual",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FE2BB&lang=EN_CAP&event=H_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI5FF26C",
+      "status": "upcoming",
+      "division": "Pro Doubles",
+      "divisionLabel": "Pro Doubles",
+      "category": "Men",
+      "ageGroup": "35-39",
+      "date": "2026-12-12",
+      "day": "Saturday",
+      "startWave": "19:50 HYROX DOUBLES MEN PRO",
+      "bib": "195029",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Casey Godfrey",
+        "Miles Lui"
+      ],
+      "ozwellMembers": [
+        "Casey Godfrey"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FF26C&lang=EN_CAP&event=HDP_LR3MS4JI1A86&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI5FFA43",
+      "status": "upcoming",
+      "division": "Pro Doubles",
+      "divisionLabel": "Pro Doubles",
+      "category": "Women",
+      "ageGroup": "40-44",
+      "date": "2026-12-12",
+      "day": "Saturday",
+      "startWave": "18:10 HYROX DOUBLES WOMEN PRO",
+      "bib": "181020",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Tricia Godfrey",
+        "Stacey Ferguson"
+      ],
+      "ozwellMembers": [
+        "Tricia Godfrey"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFA43&lang=EN_CAP&event=HDP_LR3MS4JI1A86&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI60059E",
+      "status": "upcoming",
+      "division": "Relay",
+      "divisionLabel": "Relay",
+      "category": "Men",
+      "ageGroup": "U40",
+      "date": "2026-12-11",
+      "day": "Friday",
+      "startWave": "19:00 HYROX MEN'S RELAY",
+      "bib": "190012",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Casey Godfrey",
+        "Miles Lui",
+        "Nathan Hermon",
+        "Connor Love"
+      ],
+      "ozwellMembers": [
+        "Casey Godfrey",
+        "Nathan Hermon"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI60059E&lang=EN_CAP&event=HMR_LR3MS4JI1A85&num_results=100&pidp=upcoming_nav"
+    },
+    {
+      "id": "LR3MS4JI5FD03D",
+      "status": "upcoming",
+      "division": "Relay",
+      "divisionLabel": "Relay",
+      "category": "Mixed",
+      "ageGroup": "U40",
+      "date": "2026-12-11",
+      "day": "Friday",
+      "startWave": "19:50 HYROX MIXED RELAY",
+      "bib": "195008",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Abree Snell",
+        "Brandon Snell",
+        "Ireland Helrigel",
+        "Connor Helrigel"
+      ],
+      "ozwellMembers": [
+        "Ireland Helrigel"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FD03D&lang=EN_CAP&event=HMR_LR3MS4JI1A85&num_results=100&pidp=upcoming_nav"
+    }
+  ],
+  "ambiguous": [
+    {
+      "athlete": "Lauren Littell",
+      "division": "Open",
+      "divisionLabel": "Singles Open",
+      "category": "Women",
+      "reason": "More than one Nashville Singles Open Women start-list entry matched this name. Both are age 16-24. They were left out. Her doubles entry is included.",
+      "matches": [
+        {
+          "id": "LR3MS4JI60654C",
+          "members": [
+            "lauren littell"
+          ],
+          "teamName": "",
+          "bib": "171050",
+          "day": "Thursday",
+          "startWave": "17:10 HYROX WOMEN",
+          "time": "",
+          "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI60654C&lang=EN_CAP&event=H_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
+        },
+        {
+          "id": "LR3MS4JI5FDD3B",
+          "members": [
+            "lauren littell"
+          ],
+          "teamName": "",
+          "bib": "125023",
+          "day": "Sunday",
+          "startWave": "12:50 HYROX WOMEN",
+          "time": "",
+          "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FDD3B&lang=EN_CAP&event=H_LR3MS4JI1A87&num_results=100&pidp=upcoming_nav"
+        }
+      ]
+    }
+  ],
+  "notes": [],
+  "sources": [
+    "https://results.hyrox.com/",
+    "https://startlist.hyrox.com/"
+  ]
+}
