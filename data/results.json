@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-09T17:45:54+00:00",
+  "updated": "2026-12-09T17:54:36+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -24,6 +24,26 @@
     "Cheyenn Wright",
     "Tricia Godfrey",
     "Casey Godfrey"
+  ],
+  "rosterRules": [
+    {
+      "name": "Lauren Littell",
+      "aliases": [],
+      "bibs": [
+        "171050"
+      ],
+      "excludeBibs": [
+        "125023"
+      ]
+    },
+    {
+      "name": "Stacey Weimer",
+      "aliases": [
+        "Stacey Ferguson"
+      ],
+      "bibs": [],
+      "excludeBibs": []
+    }
   ],
   "entries": [
     {
@@ -53,7 +73,8 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI600A6C&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI600A6C&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI5FD153",
@@ -82,7 +103,8 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FD153&lang=EN_CAP&event=HD_LR3MS4JI1A83&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FD153&lang=EN_CAP&event=HD_LR3MS4JI1A83&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI606523",
@@ -112,7 +134,8 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI606523&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI606523&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI5FFAD5",
@@ -141,7 +164,8 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFAD5&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFAD5&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI606318",
@@ -170,7 +194,8 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI606318&lang=EN_CAP&event=HD_LR3MS4JI1A85&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI606318&lang=EN_CAP&event=HD_LR3MS4JI1A85&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI5FE349",
@@ -199,7 +224,8 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FE349&lang=EN_CAP&event=HD_LR3MS4JI1A87&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FE349&lang=EN_CAP&event=HD_LR3MS4JI1A87&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI5FF4B3",
@@ -229,7 +255,8 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FF4B3&lang=EN_CAP&event=HD_LR3MS4JI1A85&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FF4B3&lang=EN_CAP&event=HD_LR3MS4JI1A85&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI5FFB94",
@@ -259,7 +286,8 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFB94&lang=EN_CAP&event=HD_LR3MS4JI1A87&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFB94&lang=EN_CAP&event=HD_LR3MS4JI1A87&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI5FFFE7",
@@ -288,7 +316,8 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFFE7&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFFE7&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI5FF964",
@@ -450,7 +479,8 @@
       ],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://results.hyrox.com/season-9/?content=detail&fpid=list&pid=list&idp=LR3MS4JI5FF964_BNA&lang=EN_CAP&event=H_BNA26_OVERALL&num_results=100&pidp=ranking_nav"
+      "sourceUrl": "https://results.hyrox.com/season-9/?content=detail&fpid=list&pid=list&idp=LR3MS4JI5FF964_BNA&lang=EN_CAP&event=H_BNA26_OVERALL&num_results=100&pidp=ranking_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI5FDA9F",
@@ -478,7 +508,8 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FDA9F&lang=EN_CAP&event=H_LR3MS4JI1A83&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FDA9F&lang=EN_CAP&event=H_LR3MS4JI1A83&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI5FE88A",
@@ -506,7 +537,8 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FE88A&lang=EN_CAP&event=H_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FE88A&lang=EN_CAP&event=H_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI5FE2BB",
@@ -534,7 +566,37 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FE2BB&lang=EN_CAP&event=H_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FE2BB&lang=EN_CAP&event=H_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
+    },
+    {
+      "id": "LR3MS4JI60654C",
+      "status": "upcoming",
+      "division": "Open",
+      "divisionLabel": "Singles Open",
+      "category": "Women",
+      "ageGroup": "16-24",
+      "date": "2026-12-10",
+      "day": "Thursday",
+      "startWave": "17:10 HYROX WOMEN",
+      "bib": "171050",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "lauren littell"
+      ],
+      "ozwellMembers": [
+        "Lauren Littell"
+      ],
+      "splitsScope": "individual",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI60654C&lang=EN_CAP&event=H_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI5FF26C",
@@ -563,7 +625,8 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FF26C&lang=EN_CAP&event=HDP_LR3MS4JI1A86&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FF26C&lang=EN_CAP&event=HDP_LR3MS4JI1A86&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI5FFA43",
@@ -586,13 +649,20 @@
         "Stacey Ferguson"
       ],
       "ozwellMembers": [
-        "Tricia Godfrey"
+        "Tricia Godfrey",
+        "Stacey Weimer"
       ],
       "splitsScope": "team",
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFA43&lang=EN_CAP&event=HDP_LR3MS4JI1A86&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFA43&lang=EN_CAP&event=HDP_LR3MS4JI1A86&num_results=100&pidp=upcoming_nav",
+      "listedAs": [
+        {
+          "roster": "Stacey Weimer",
+          "official": "Stacey Ferguson"
+        }
+      ]
     },
     {
       "id": "LR3MS4JI60059E",
@@ -624,7 +694,8 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI60059E&lang=EN_CAP&event=HMR_LR3MS4JI1A85&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI60059E&lang=EN_CAP&event=HMR_LR3MS4JI1A85&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     },
     {
       "id": "LR3MS4JI5FD03D",
@@ -655,42 +726,26 @@
       "splits": [],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FD03D&lang=EN_CAP&event=HMR_LR3MS4JI1A85&num_results=100&pidp=upcoming_nav"
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FD03D&lang=EN_CAP&event=HMR_LR3MS4JI1A85&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
     }
   ],
-  "ambiguous": [
+  "ambiguous": [],
+  "excluded": [
     {
       "athlete": "Lauren Littell",
+      "bib": "125023",
+      "official": "lauren littell",
+      "members": [
+        "lauren littell"
+      ],
       "division": "Open",
       "divisionLabel": "Singles Open",
       "category": "Women",
-      "reason": "More than one Nashville Singles Open Women start-list entry matched this name. Both are age 16-24. They were left out. Her doubles entry is included.",
-      "matches": [
-        {
-          "id": "LR3MS4JI60654C",
-          "members": [
-            "lauren littell"
-          ],
-          "teamName": "",
-          "bib": "171050",
-          "day": "Thursday",
-          "startWave": "17:10 HYROX WOMEN",
-          "time": "",
-          "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI60654C&lang=EN_CAP&event=H_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav"
-        },
-        {
-          "id": "LR3MS4JI5FDD3B",
-          "members": [
-            "lauren littell"
-          ],
-          "teamName": "",
-          "bib": "125023",
-          "day": "Sunday",
-          "startWave": "12:50 HYROX WOMEN",
-          "time": "",
-          "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FDD3B&lang=EN_CAP&event=H_LR3MS4JI1A87&num_results=100&pidp=upcoming_nav"
-        }
-      ]
+      "day": "Sunday",
+      "startWave": "12:50 HYROX WOMEN",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FDD3B&lang=EN_CAP&event=H_LR3MS4JI1A87&num_results=100&pidp=upcoming_nav",
+      "reason": "Bib 125023 is excluded for Lauren Littell in data/roster.txt."
     }
   ],
   "notes": [],

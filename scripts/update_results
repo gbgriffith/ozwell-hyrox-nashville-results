@@ -13,9 +13,21 @@ From the repo root:
 Then commit data/results.json and results.csv.
 
 A name that matches more than one Nashville entry in the same division and
-category is left out of the data file and printed in the report. One athlete
-may still have several entries when those entries are different divisions
-(singles plus doubles, doubles plus relay, and so on).
+category is left out of the data file and printed in the report, unless the
+roster pins one bib or excludes the others. One athlete may still have
+several entries when those entries are different divisions (singles plus
+doubles, doubles plus relay, and so on).
+
+data/roster.txt lines:
+
+    First Last
+    First Last | Other First Last
+    First Last bib:171050 !bib:125023
+
+The name before the first | is what the page shows. Names after | are
+aliases and are matched with the same collision rules. bib:NNNN means that
+bib wins when this athlete matches more than one entry in the same division
+and category. !bib:NNNN is never this athlete.
 """
 
 from __future__ import annotations
@@ -79,15 +91,49 @@ class FetchError(RuntimeError):
     pass
 
 
-def load_roster(path: Path) -> list[str]:
-    names = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if line and not line.startswith("#"):
-            names.append(re.sub(r"\s+", " ", line))
-    if len(names) != len(set(names)):
-        raise SystemExit(f"{path} has a duplicate name")
-    return names
+def load_roster(path: Path) -> list[dict]:
+    """Roster lines: display name, aliases, and optional bib pins.
+
+    Display Name | Alias Name bib:171050 !bib:125023
+    """
+    athletes = []
+    seen = set()
+    for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        pins = set(re.findall(r"(?<!!)\bbib:(\d+)\b", line))
+        excluded = set(re.findall(r"!bib:(\d+)\b", line))
+        overlap = pins & excluded
+        if overlap:
+            raise SystemExit(f"{path}:{lineno} pins and excludes the same bib: {', '.join(sorted(overlap))}")
+        line = re.sub(r"!bib:\d+\b", " ", line)
+        line = re.sub(r"\bbib:\d+\b", " ", line)
+        parts = [re.sub(r"\s+", " ", part).strip() for part in line.split("|")]
+        parts = [part for part in parts if part]
+        if not parts:
+            raise SystemExit(f"{path}:{lineno} has no name")
+        name, aliases = parts[0], []
+        for alias in parts[1:]:
+            if norm_token(alias) != norm_token(name):
+                aliases.append(alias)
+        roster_parts(name)
+        for alias in aliases:
+            roster_parts(alias)
+        key = norm_token(name)
+        if key in seen:
+            raise SystemExit(f"{path}:{lineno} repeats {name}")
+        seen.add(key)
+        athletes.append({"name": name, "aliases": aliases, "pins": pins, "exclude": excluded})
+    by_name = {norm_token(athlete["name"]): athlete["name"] for athlete in athletes}
+    for athlete in athletes:
+        for alias in athlete["aliases"]:
+            other = by_name.get(norm_token(alias))
+            if other:
+                raise SystemExit(
+                    f"Alias {alias!r} for {athlete['name']} is already the roster name {other}"
+                )
+    return athletes
 
 
 def roster_parts(full: str) -> tuple[str, str]:
@@ -519,19 +565,30 @@ def row_could_match(row: dict, last: str) -> bool:
     return any(norm_token(person["last"]) == wanted for person in row["people"])
 
 
-def member_matches(person: dict, roster: list[str]) -> list[tuple[str, str]]:
+def member_matches(person: dict, athletes: list[dict]) -> list[tuple[str, str, str]]:
+    """Return (display name, kind, name that matched).
+
+    Aliases use the same exact-name rule as the roster name. A middle name is
+    only a weak match. The display name is always the roster name, not the alias.
+    """
     first = norm_token(person["first"])
     last = norm_token(person["last"])
     hits = []
-    for full in roster:
-        roster_first, roster_last = roster_parts(full)
-        if norm_token(roster_last) != last:
-            continue
-        wanted = norm_token(roster_first)
-        if first == wanted:
-            hits.append((full, "exact"))
-        elif first.split(" ")[:1] == [wanted] and len(first.split()) > 1:
-            hits.append((full, "middle"))
+    for athlete in athletes:
+        variants = [(athlete["name"], "exact")] + [(alias, "alias") for alias in athlete["aliases"]]
+        for variant, base_kind in variants:
+            variant_first, variant_last = roster_parts(variant)
+            if norm_token(variant_last) != last:
+                continue
+            wanted = norm_token(variant_first)
+            if first == wanted:
+                kind = base_kind
+            elif first.split(" ")[:1] == [wanted] and len(first.split()) > 1:
+                kind = "middle" if base_kind == "exact" else "alias-middle"
+            else:
+                continue
+            hits.append((athlete["name"], kind, variant))
+            break
     return hits
 
 
@@ -580,8 +637,16 @@ def absolute_href(base: str, href: str) -> str:
 
 
 def build(client: Client) -> dict:
-    roster = load_roster(ROSTER_PATH)
-    lasts = sorted({roster_parts(name)[1] for name in roster})
+    athletes = load_roster(ROSTER_PATH)
+    by_name = {athlete["name"]: athlete for athlete in athletes}
+    roster = [athlete["name"] for athlete in athletes]
+    lasts = sorted(
+        {
+            roster_parts(variant)[1]
+            for athlete in athletes
+            for variant in [athlete["name"], *athlete["aliases"]]
+        }
+    )
     results_base = discover_results_base(client)
     results_home = client.get(results_base)
     event_ids = nashville_event_ids(results_home)
@@ -697,6 +762,7 @@ def build(client: Client) -> dict:
 
     entries = []
     notes = []
+    excluded = []
     for record in found.values():
         start = record["start"]
         result = record["result"]
@@ -718,7 +784,12 @@ def build(client: Client) -> dict:
             # Team name row with no readable members. Keep it only when the
             # display name itself is an exact roster name, which it is not for
             # a team. Report it so a person can check the page.
-            if anchor and any(last_name_hit(anchor["display"], roster_parts(name)[1]) for name in roster):
+            last_names = [
+                roster_parts(variant)[1]
+                for athlete in athletes
+                for variant in [athlete["name"], *athlete["aliases"]]
+            ]
+            if anchor and any(last_name_hit(anchor["display"], last) for last in last_names):
                 notes.append(
                     {
                         "display": anchor["display"],
@@ -726,14 +797,6 @@ def build(client: Client) -> dict:
                         "reason": "List row did not include member names. Left out.",
                     }
                 )
-            continue
-        claims = []
-        match_kinds = []
-        for person in members:
-            for full, kind in member_matches(person, roster):
-                claims.append(full)
-                match_kinds.append(kind)
-        if not claims:
             continue
         meta = detail["meta"] if detail else {}
         day = (
@@ -752,6 +815,36 @@ def build(client: Client) -> dict:
             or ""
         )
         bib = meta.get("Bib Number") or (start or {}).get("bib") or (result or {}).get("bib") or ""
+        claim_hits = []
+        for person in members:
+            for name, kind, variant in member_matches(person, athletes):
+                if bib and bib in by_name[name]["exclude"]:
+                    excluded.append(
+                        {
+                            "athlete": name,
+                            "bib": bib,
+                            "official": person["display"],
+                            "members": [item["display"] for item in members],
+                            "division": division,
+                            "divisionLabel": division_label(division),
+                            "category": category,
+                            "day": day,
+                            "startWave": wave,
+                            "sourceUrl": (result or start)["sourceUrl"].split("&search")[0],
+                            "reason": f"Bib {bib} is excluded for {name} in data/roster.txt.",
+                        }
+                    )
+                    continue
+                claim_hits.append(
+                    {
+                        "name": name,
+                        "kind": kind,
+                        "variant": variant,
+                        "official": person["display"],
+                    }
+                )
+        if not claim_hits:
+            continue
         seconds = parse_seconds(meta.get("Overall Time")) or parse_seconds((result or {}).get("time"))
         rank = None
         rank_text = meta.get("Rank (M/W)", "")
@@ -816,8 +909,7 @@ def build(client: Client) -> dict:
             "teamName": team_name,
             "members": member_displays,
             "ozwellMembers": [],
-            "claims": claims,
-            "matchKinds": match_kinds,
+            "claimHits": claim_hits,
             "splitsScope": scope,
             "splits": team_splits if scope == "individual" or team_splits else [],
             "memberSplits": member_splits if scope == "team" else [],
@@ -839,35 +931,54 @@ def build(client: Client) -> dict:
     ambiguous = []
     grouped = defaultdict(list)
     for entry in entries:
-        unique_claims = []
-        for name, kind in zip(entry["claims"], entry["matchKinds"]):
-            if name not in unique_claims:
-                unique_claims.append(name)
-        # Prefer exact claims over middle-name claims for the same person.
-        exact = {
-            name
-            for name, kind in zip(entry["claims"], entry["matchKinds"])
-            if kind == "exact"
-        }
-        entry["possible"] = [name for name in unique_claims if name in exact or name not in exact]
-        entry["exactClaims"] = [name for name in unique_claims if name in exact]
-        entry["middleClaims"] = [name for name in unique_claims if name not in exact]
-        for name in entry["exactClaims"] + entry["middleClaims"]:
+        strong = []
+        weak = []
+        for hit in entry["claimHits"]:
+            if hit["kind"] in {"exact", "alias"} and hit["name"] not in strong:
+                strong.append(hit["name"])
+            elif hit["kind"] in {"middle", "alias-middle"} and hit["name"] not in weak:
+                weak.append(hit["name"])
+        entry["strongClaims"] = strong
+        entry["weakClaims"] = [name for name in weak if name not in strong]
+        for name in entry["strongClaims"] + entry["weakClaims"]:
             grouped[(name, entry["division"], entry["category"])].append(entry)
 
     rejected = set()
+    pinned_skip = set()
     for (name, division, category), group in grouped.items():
         ids = {entry["id"] for entry in group}
         if len(ids) <= 1:
             continue
+        pins = by_name[name]["pins"]
+        pinned = [entry for entry in group if entry["bib"] and entry["bib"] in pins]
+        pinned_ids = {entry["id"] for entry in pinned}
+        if len(pinned_ids) == 1:
+            keep_id = next(iter(pinned_ids))
+            for entry in group:
+                if entry["id"] != keep_id:
+                    pinned_skip.add((name, entry["id"]))
+            kept_bib = next(entry["bib"] for entry in pinned if entry["id"] == keep_id)
+            notes.append(
+                {
+                    "athlete": name,
+                    "bib": kept_bib,
+                    "reason": "Kept the pinned bib and left the other same-division matches out.",
+                }
+            )
+            continue
         rejected.add((name, division, category))
+        reason = (
+            "More than one pinned bib matched this name in the same division and category."
+            if len(pinned_ids) > 1
+            else "More than one Nashville entry matched this name in the same division and category."
+        )
         ambiguous.append(
             {
                 "athlete": name,
                 "division": division,
                 "divisionLabel": division_label(division),
                 "category": category,
-                "reason": "More than one Nashville entry matched this name in the same division and category.",
+                "reason": reason,
                 "matches": [
                     {
                         "id": entry["id"],
@@ -887,19 +998,20 @@ def build(client: Client) -> dict:
     kept = []
     for entry in entries:
         accepted = []
-        for name in entry["exactClaims"]:
+        for name in entry["strongClaims"]:
             if (name, entry["division"], entry["category"]) in rejected:
+                continue
+            if (name, entry["id"]) in pinned_skip:
                 continue
             accepted.append(name)
         middle_only = []
-        for name in entry["middleClaims"]:
+        for name in entry["weakClaims"]:
             if name in accepted or (name, entry["division"], entry["category"]) in rejected:
                 continue
-            # A middle-name match is kept only when this is the athlete's one
-            # entry in the division. Multiple middle-name entries are already
-            # in `rejected`.
+            if (name, entry["id"]) in pinned_skip:
+                continue
             middle_only.append(name)
-        if not entry["exactClaims"] and middle_only:
+        if not entry["strongClaims"] and middle_only:
             for name in middle_only:
                 notes.append(
                     {
@@ -912,8 +1024,19 @@ def build(client: Client) -> dict:
             accepted.extend(middle_only)
         if not accepted:
             continue
+        listed = []
+        seen_listed = set()
+        for hit in entry["claimHits"]:
+            if hit["name"] not in accepted or norm_token(hit["official"]) == norm_token(hit["name"]):
+                continue
+            key = (hit["name"], norm_token(hit["official"]))
+            if key in seen_listed:
+                continue
+            seen_listed.add(key)
+            listed.append({"roster": hit["name"], "official": hit["official"]})
         entry["ozwellMembers"] = accepted
-        for field in ("claims", "matchKinds", "possible", "exactClaims", "middleClaims"):
+        entry["listedAs"] = listed
+        for field in ("claimHits", "strongClaims", "weakClaims"):
             entry.pop(field, None)
         kept.append(entry)
 
@@ -927,6 +1050,16 @@ def build(client: Client) -> dict:
         )
     )
 
+    # One row per excluded bib, even if the same start list id was seen twice.
+    excluded_unique = []
+    seen_excluded = set()
+    for item in excluded:
+        key = (item["athlete"], item["bib"], item.get("division"), item.get("day"))
+        if key in seen_excluded:
+            continue
+        seen_excluded.add(key)
+        excluded_unique.append(item)
+
     payload = {
         "event": "HYROX Nashville",
         "venue": "Music City Center",
@@ -935,8 +1068,19 @@ def build(client: Client) -> dict:
         "updated": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "officialResults": official_flag,
         "roster": roster,
+        "rosterRules": [
+            {
+                "name": athlete["name"],
+                "aliases": athlete["aliases"],
+                "bibs": sorted(athlete["pins"]),
+                "excludeBibs": sorted(athlete["exclude"]),
+            }
+            for athlete in athletes
+            if athlete["aliases"] or athlete["pins"] or athlete["exclude"]
+        ],
         "entries": kept,
         "ambiguous": ambiguous,
+        "excluded": excluded_unique,
         "notes": notes,
         "sources": [
             "https://results.hyrox.com/",
@@ -944,6 +1088,19 @@ def build(client: Client) -> dict:
         ],
     }
     return payload
+
+
+def display_members(entry: dict) -> list[str]:
+    swap = {
+        norm_token(item["official"]): item["roster"]
+        for item in entry.get("listedAs") or []
+    }
+    ozwell = {norm_token(name): name for name in entry.get("ozwellMembers") or []}
+    shown = []
+    for member in entry.get("members") or []:
+        key = norm_token(member)
+        shown.append(swap.get(key) or ozwell.get(key) or member)
+    return shown
 
 
 def csv_rows(payload: dict) -> str:
@@ -966,7 +1123,7 @@ def csv_rows(payload: dict) -> str:
     for entry in payload["entries"]:
         if entry["status"] != "finished":
             continue
-        members = entry["members"]
+        members = display_members(entry)
         ozwell = entry["ozwellMembers"]
         others = [name for name in members if name not in ozwell]
         if entry["teamName"]:
@@ -985,6 +1142,8 @@ def csv_rows(payload: dict) -> str:
             notes.append(entry["startWave"])
         if entry["splitsScope"] == "team":
             notes.append("Team finish")
+        for item in entry.get("listedAs") or []:
+            notes.append(f"{item['roster']} listed as {item['official']}")
         lines.append(
             ",".join(
                 cell(value)
@@ -1013,25 +1172,34 @@ def print_report(payload: dict) -> None:
     if not finished:
         print("  (none posted yet)")
     for entry in finished:
-        who = entry["teamName"] or " & ".join(entry["members"])
+        who = entry["teamName"] or " & ".join(display_members(entry))
+        listed = ", ".join(
+            f"{item['roster']} listed as {item['official']}" for item in entry.get("listedAs") or []
+        )
         print(
             f"  {who} — {entry['divisionLabel']}"
             + (f" {entry['category']}" if entry["category"] else "")
             + f" {entry['time']}"
             + (f" rank {entry['rank']}" if entry["rank"] else "")
             + (f" ({entry['day']})" if entry["day"] else "")
+            + (f" [{listed}]" if listed else "")
         )
     print("\nUpcoming:")
     seen = set()
     for entry in upcoming:
-        who = entry["teamName"] or " & ".join(entry["members"])
+        who = entry["teamName"] or " & ".join(display_members(entry))
         seen.update(entry["ozwellMembers"])
         wave = f" — {entry['startWave']}" if entry["startWave"] else ""
+        listed = ", ".join(
+            f"{item['roster']} listed as {item['official']}" for item in entry.get("listedAs") or []
+        )
         print(
             f"  {who} — {entry['divisionLabel']}"
             + (f" {entry['category']}" if entry["category"] else "")
             + (f" {entry['day']}" if entry["day"] else "")
             + wave
+            + (f" bib {entry['bib']}" if entry.get("bib") else "")
+            + (f" [{listed}]" if listed else "")
         )
     missing = [
         name
@@ -1048,6 +1216,14 @@ def print_report(payload: dict) -> None:
         for match in item["matches"]:
             label = match["teamName"] or ", ".join(match["members"])
             print(f"    - {label} bib {match['bib']} {match['time']} {match['sourceUrl']}")
+    print("\nExcluded bibs:")
+    if not payload.get("excluded"):
+        print("  (none)")
+    for item in payload.get("excluded") or []:
+        print(
+            f"  {item['athlete']} bib {item['bib']} — {item.get('divisionLabel','')} "
+            f"{item.get('category','')} {item.get('day','')} {item.get('startWave','')}"
+        )
     if payload["notes"]:
         print("\nNotes:")
         for note in payload["notes"]:

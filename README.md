@@ -16,9 +16,20 @@ python3 scripts/update_results
 
 Commit `data/results.json` and `results.csv` after it runs.
 
-The script prints athletes with a finish, upcoming races, names it could not find, and any ambiguous matches. An ambiguous match is the same roster name on more than one Nashville entry in the same division and category. Those entries are left out of the file.
+The script prints athletes with a finish, upcoming races, names it could not find, and any ambiguous matches. An ambiguous match is the same roster name, or one of that athlete's aliases, on more than one Nashville entry in the same division and category. Those entries are left out unless a bib pin picks one of them.
 
-To follow someone else, add one `First Last` per line to `data/roster.txt` and run the script again.
+## data/roster.txt
+
+One athlete per line. The name before `|` is the name on the page. Later names are aliases and use the same collision rule.
+
+```
+Stacey Weimer | Stacey Ferguson
+Lauren Littell bib:171050 !bib:125023
+```
+
+`bib:171050` keeps that bib when Lauren matches more than once in the same division and category. `!bib:125023` is never her, including on later runs. Her Friday doubles entry uses a different bib, so it stays. A line that both pins and excludes the same bib is rejected.
+
+When an alias is the name HYROX published, the row uses the roster name and notes the listed name, such as “Stacey Weimer listed as Stacey Ferguson”.
 
 ## data/results.json
 
@@ -37,7 +48,10 @@ To follow someone else, add one `First Last` per line to `data/roster.txt` and r
 | `entries[].splitsScope` | `individual` or `team` |
 | `entries[].splits` | Run 1–8, eight stations, Roxzone, run total, best run lap |
 | `entries[].memberSplits` | Per-leg splits when the official page published them |
+| `entries[].listedAs` | Roster name and the official name, when they differ |
+| `rosterRules` | Aliases, pinned bibs, and excluded bibs from `data/roster.txt` |
 | `ambiguous` | Matches that were left out |
+| `excluded` | Bibs the roster file told the script to skip |
 
 `results.csv` is a flat copy of the finishes (`name,division,category,time,date,age_group,partner,note`) so the older spreadsheet path still loads. Rows already represented in the JSON are not shown twice. Splits live only in the JSON.
 

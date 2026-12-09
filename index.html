@@ -164,9 +164,18 @@ $('iDay').innerHTML+=DAYS.map(d=>'<option value="'+d[0]+'">'+d[1]+'</option>').j
 let entries=[],roster=[],showRoster=false,db=null,canWrite=false,tab='All',editId=null,pending=[],official=null;
 
 const finished=e=>e.status==='finished'&&typeof e.seconds==='number'&&e.seconds>0;
+function shownNames(e){
+  const swap={};
+  (e.listedAs||[]).forEach(x=>{if(x&&x.official&&x.roster)swap[norm(x.official)]=x.roster});
+  return (e.members||[]).filter(Boolean).map(m=>{
+    if(swap[norm(m)])return swap[norm(m)];
+    const hit=(e.ozwellMembers||[]).find(n=>norm(n)===norm(m));
+    return hit||m;
+  });
+}
 function titleOf(e){
   if(e.teamName)return e.teamName;
-  const names=(e.members||[]).filter(Boolean);
+  const names=shownNames(e);
   if(names.length>2)return names.join(', ');
   return names.join(' & ');
 }
@@ -247,7 +256,8 @@ function render(){
     return '<section class="grp"><div class="gh"><h2>'+esc(label)+'</h2><span>'+count+'</span></div>'
       +rows.map((e,i)=>{
         const place=finished(e)?finIndex(rows,e):null;
-        const sub=[dayL(e.date)||e.day,e.ageGroup&&'Age '+e.ageGroup,e.teamName&&(e.members||[]).join(', '),!e.teamName&&e.partner,e.rank&&'Official rank '+e.rank+(e.rankAgeGroup?' · AG '+e.rankAgeGroup:''),!finished(e)&&e.startWave,e.status==='disqualified'&&'Disqualified',e.note].filter(Boolean).join(' · ');
+        const listed=(e.listedAs||[]).map(x=>x.roster+' listed as '+x.official);
+        const sub=[dayL(e.date)||e.day,e.ageGroup&&'Age '+e.ageGroup,e.bib&&'Bib '+e.bib,e.teamName&&shownNames(e).join(', '),!e.teamName&&e.partner,listed.join('; '),e.rank&&'Official rank '+e.rank+(e.rankAgeGroup?' · AG '+e.rankAgeGroup:''),!finished(e)&&e.startWave,e.status==='disqualified'&&'Disqualified',e.note].filter(Boolean).join(' · ');
         const time=finished(e)?fmtT(e.seconds):e.status==='disqualified'?'DQ':e.placeholder?'Not raced yet':'Upcoming';
         const wait=!finished(e);
         return '<article><div class="r"><span class="rk'+(place===1?' win':'')+(wait?' wait':'')+'">'+(place||'–')+'</span><div><span class="nm">'+esc(titleOf(e))+'</span>'+(sub?'<span class="sub">'+esc(sub)+'</span>':'')+'</div><span class="tm'+(wait?' wait':'')+'">'+esc(time)+'</span>'
