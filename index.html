@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ozwell at HYROX Nashville</title>
 <meta name="claude:search" content="A results board for Ozwell Fitness athletes racing HYROX Nashville. Every tracked athlete is listed, with finish times and split times once they race, including doubles and relay team entries. Results load from a file in the repo. Looks like a race-day leaderboard in deep blue with bright blue and red accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,8 +16,9 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1c27);--ink:light-dark(#294359,#e8f0ee);--soft:light-dark(#747E81,#a9b6b9);--line:light-dark(#D5E1DD,#24384a);--card:light-dark(#f6f9f8,#162836);--cool:#00ADC9;--red:#EF3755}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+html,body{margin:0;max-width:100%;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+.band{padding:28px 16px 40px}.wrap{max-width:1100px;margin:0 auto}
+@media(min-width:900px){.band{padding:clamp(32px,4vw,56px) max(24px,4vw)}}
 button,input,select{font:inherit;font-size:16px}
 .btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;cursor:pointer}
 .btn.pri{background:var(--cool);border-color:var(--cool);color:#0f1c27;font-weight:700}
@@ -42,11 +43,11 @@ a{color:var(--cool)}
 .stat.fast b{font-size:clamp(22px,3vw,32px)}
 .next{margin-top:22px;padding-top:16px;border-top:1px solid rgba(213,225,221,.35)}
 .next-k{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#D5E1DD}
-.next-count{margin:4px 0 8px;font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.next.done .next-count{font-size:clamp(26px,4vw,36px)}
+.next-count{margin:4px 0 8px;font-size:clamp(28px,9vw,48px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.next.done .next-count{font-size:clamp(26px,7vw,36px);white-space:normal}
 .next-list{margin:0;padding:0;list-style:none}
-.next-list li{margin:0 0 6px}
-.next-when{margin:2px 0 0;color:#D5E1DD;font-size:14px}
+.next-list li{margin:0 0 8px;font-size:16px;overflow-wrap:anywhere}
+.next-when{margin:4px 0 0;color:#D5E1DD;font-size:16px;line-height:1.45}
 </style>
 <header class="hero band"><div class="wrap">
   <h1>Ozwell at HYROX Nashville</h1>
@@ -67,45 +68,60 @@ a{color:var(--cool)}
 <style>
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .top input[type=search]{flex:1 1 220px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.lede{margin:-4px 0 14px;font-size:14px;color:var(--soft)}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:22px;border-bottom:2px solid var(--line)}
-.tab{all:unset;cursor:pointer;padding:10px 14px;min-height:24px;border-radius:10px 10px 0 0;font-weight:500;white-space:nowrap;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-2px}
+.lede{margin:0 0 20px;font-size:16px;color:var(--soft)}
+.tabs{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding-bottom:6px;margin:0 0 28px;border-bottom:2px solid var(--line);overscroll-behavior-x:contain}
+.tab{all:unset;cursor:pointer;padding:10px 14px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;border-radius:10px 10px 0 0;font-weight:500;font-size:16px;white-space:nowrap;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-2px}
 .tab[aria-selected=true]{color:var(--ink);border-color:var(--cool)}
-.tab small{font-size:13px;margin-left:4px;color:var(--soft)}
-.grp{margin-bottom:30px}
-.gh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tab small{font-size:14px;margin-left:6px;color:var(--soft)}
+.grp{margin:0 0 40px}
+.gh{display:flex;align-items:baseline;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin:0 0 14px}
 .gh h2{font-size:22px;margin:0;font-weight:700}.gh span{color:var(--soft);font-size:14px}
-.r{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.r{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:8px 16px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.r > div{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:6px}
 .rk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card);border:1px solid var(--line);font-size:15px}
 .rk.win{background:var(--red);border-color:var(--red);color:#fff}
 .rk.wait{color:var(--soft);font-weight:500}
-.nm{font-weight:500}.sub{display:block;font-size:13px;color:var(--soft)}
-.badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;vertical-align:middle;line-height:1.4}
+.nm{font-weight:500;font-size:16px;overflow-wrap:anywhere}.sub,.best{flex-basis:100%}
+.sub{display:block;font-size:14px;color:var(--soft);line-height:1.45}
+.badge{display:inline-block;margin:0;padding:4px 10px;border-radius:999px;font-size:14px;font-weight:700;vertical-align:middle;line-height:1.4}
 .badge.now{background:var(--red);color:#fff}
 .badge.wait{background:var(--card);color:var(--soft);border:1px solid var(--line)}
-.best{display:block;margin-top:2px;font-size:13px;font-weight:700;color:var(--cool)}
+.best{display:block;margin-top:2px;font-size:14px;font-weight:700;color:var(--cool);line-height:1.4}
 .recap-r{grid-template-columns:minmax(0,1fr) auto}
 .tm{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .tm.wait{font-size:14px;font-weight:500;color:var(--soft);white-space:normal;max-width:7.5rem}
 .act{white-space:nowrap}.act button{all:unset;cursor:pointer;color:var(--soft);font-size:14px;padding:10px 6px}
 .act button:hover,.act button:focus-visible{color:var(--cool)}
-.splits{margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px 12px}
-.splits summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--cool);list-style:none}
+.splits{margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px 12px;max-width:100%}
+.splits summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:16px;color:var(--cool);list-style:none}
 .splits summary::-webkit-details-marker{display:none}
 .splits summary::before{content:"";width:8px;height:8px;margin-right:10px;border-right:2px solid var(--cool);border-bottom:2px solid var(--cool);transform:rotate(-45deg);flex:none}
 .splits[open] summary::before{transform:rotate(45deg);margin-top:-4px}
-.teamnote{font-size:13px;color:var(--soft);margin:0 0 8px}
+.teamnote{font-size:14px;color:var(--soft);margin:0 0 8px}
 .sp-cols{display:grid;grid-template-columns:1fr;gap:0 28px}
-.sp-h{font-size:14px;font-weight:700;margin:14px 0 2px}
+.sp-scroll{max-width:100%;overflow-x:auto}
+.sp-h{font-size:16px;font-weight:700;margin:14px 0 4px}
 .sp-table{width:100%;border-collapse:collapse}
-.sp-table td{padding:7px 2px;border-top:1px solid var(--line);font-size:14px}
+.sp-table td{padding:10px 2px;border-top:1px solid var(--line);font-size:16px}
 .sp-table td.t,.sp-table td.p{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sp-table td.p{color:var(--soft);width:3rem}
-.sp-foot{margin:10px 0 0;font-size:13px;color:var(--soft)}
+.sp-foot{margin:12px 0 0;font-size:14px;color:var(--soft)}
 .empty{padding:48px 20px;text-align:center;border:2px dashed var(--line);border-radius:16px;color:var(--soft)}
 .empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
-@media(min-width:800px){.sp-cols{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.r{grid-template-columns:40px minmax(0,1fr) auto}.act{grid-column:2/-1}.tm{font-size:18px}}
+@media(min-width:900px){.sp-cols{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){
+  .stats{gap:18px 24px;margin-top:20px}
+  .stat{min-width:8.5rem}
+  .grp{margin-bottom:36px}
+  #groups .grp + .grp{margin-top:8px;padding-top:24px;border-top:2px solid var(--line)}
+  #groups article,#recap article{display:block;margin:0 0 12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+  .r,.recap-r{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0;border:0;grid-template-columns:none}
+  .rk{display:none}
+  .tm,.tm.wait{font-size:22px;text-align:left;max-width:none;white-space:normal}
+  .tm.wait{font-size:16px}
+  .splits{margin:10px 0 0;width:100%;background:transparent;border:0;padding:0}
+  .gh{margin-bottom:16px}
+}
 </style>
 <main class="band"><div class="wrap">
   <div class="top">
@@ -301,7 +317,7 @@ function splitTable(splits){
 function splitGrid(splits){
   if(!splits||!splits.length)return '';
   const mid=Math.ceil(splits.length/2);
-  return '<div class="sp-cols"><div>'+splitTable(splits.slice(0,mid))+'</div><div>'+splitTable(splits.slice(mid))+'</div></div>';
+  return '<div class="sp-cols"><div class="sp-scroll">'+splitTable(splits.slice(0,mid))+'</div><div class="sp-scroll">'+splitTable(splits.slice(mid))+'</div></div>';
 }
 function splitPanel(e){
   const team=e.splitsScope==='team';
@@ -318,7 +334,7 @@ function splitPanel(e){
     +'<p class="sp-foot">'
     +[e.bib&&'Bib '+esc(e.bib),e.startWave&&esc(e.startWave),e.sourceUrl&&'<a href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener">Official timing page</a>'].filter(Boolean).join(' · ')
     +'</p>';
-  return '<details class="splits"><summary>'+(team?'Team splits':'Splits')+'</summary>'+body+'</details>';
+  return '<details class="splits"><summary>Show splits</summary>'+body+'</details>';
 }
 
 function render(){
