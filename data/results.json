@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-09T18:08:18+00:00",
+  "updated": "2026-12-09T18:10:10+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -16,6 +16,8 @@
     "Cassity Clay",
     "Amanda Grom",
     "Heather Hunt",
+    "Jeremy Johnson",
+    "Shelly Johnson",
     "Ireland Helrigel",
     "Anthony Lazzara",
     "Molly Frankum",
@@ -38,6 +40,28 @@
       ],
       "excludeBibs": [
         "125023"
+      ]
+    },
+    {
+      "name": "Jeremy Johnson",
+      "aliases": [],
+      "bibs": [
+        "164004"
+      ],
+      "excludeBibs": [
+        "120001"
+      ]
+    },
+    {
+      "name": "Shelly Johnson",
+      "aliases": [
+        "Shelley Johnson"
+      ],
+      "bibs": [
+        "164004"
+      ],
+      "excludeBibs": [
+        "201015"
       ]
     },
     {
@@ -199,6 +223,37 @@
       "memberSplits": [],
       "disqualified": "",
       "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI6002C5&lang=EN_CAP&event=HD_LR3MS4JI1A86&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
+    },
+    {
+      "id": "LR3MS4JI5FEB0C",
+      "status": "upcoming",
+      "division": "Doubles",
+      "divisionLabel": "Doubles",
+      "category": "Mixed",
+      "ageGroup": "40-44",
+      "date": "2026-12-12",
+      "day": "Saturday",
+      "startWave": "16:40 HYROX DOUBLES MIXED",
+      "bib": "164004",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "jeremy johnson",
+        "shelly johnson"
+      ],
+      "ozwellMembers": [
+        "Jeremy Johnson",
+        "Shelly Johnson"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FEB0C&lang=EN_CAP&event=HD_LR3MS4JI1A86&num_results=100&pidp=upcoming_nav",
       "listedAs": []
     },
     {
@@ -826,6 +881,38 @@
   ],
   "ambiguous": [],
   "excluded": [
+    {
+      "athlete": "Shelly Johnson",
+      "bib": "201015",
+      "official": "Shelley Johnson",
+      "members": [
+        "Shelley Johnson",
+        "Matt Johnson"
+      ],
+      "division": "Doubles",
+      "divisionLabel": "Doubles",
+      "category": "Mixed",
+      "day": "Wednesday",
+      "startWave": "20:10 HYROX DOUBLES MIXED",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FEE28&lang=EN_CAP&event=HD_LR3MS4JI1A83&num_results=100&pidp=upcoming_nav",
+      "reason": "Bib 201015 is excluded for Shelly Johnson in data/roster.txt."
+    },
+    {
+      "athlete": "Jeremy Johnson",
+      "bib": "120001",
+      "official": "Jeremy Johnson",
+      "members": [
+        "Jeremy Johnson",
+        "Mike Anderson"
+      ],
+      "division": "Doubles",
+      "divisionLabel": "Doubles",
+      "category": "Men",
+      "day": "Thursday",
+      "startWave": "12:00 HYROX DOUBLES MEN",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FE109&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav",
+      "reason": "Bib 120001 is excluded for Jeremy Johnson in data/roster.txt."
+    },
     {
       "athlete": "Lauren Littell",
       "bib": "125023",
