@@ -80,6 +80,11 @@ a{color:var(--cool)}
 .rk.win{background:var(--red);border-color:var(--red);color:#fff}
 .rk.wait{color:var(--soft);font-weight:500}
 .nm{font-weight:500}.sub{display:block;font-size:13px;color:var(--soft)}
+.badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;vertical-align:middle;line-height:1.4}
+.badge.now{background:var(--red);color:#fff}
+.badge.wait{background:var(--card);color:var(--soft);border:1px solid var(--line)}
+.best{display:block;margin-top:2px;font-size:13px;font-weight:700;color:var(--cool)}
+.recap-r{grid-template-columns:minmax(0,1fr) auto}
 .tm{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .tm.wait{font-size:14px;font-weight:500;color:var(--soft);white-space:normal;max-width:7.5rem}
 .act{white-space:nowrap}.act button{all:unset;cursor:pointer;color:var(--soft);font-size:14px;padding:10px 6px}
@@ -109,6 +114,7 @@ a{color:var(--cool)}
     <button class="btn pri" id="addBtn" hidden>Add result</button>
   </div>
   <p class="lede" id="lede">Finish times and splits load from the official HYROX start list and results for Nashville.</p>
+  <div id="recap"></div>
   <div class="tabs" id="tabs" role="tablist" hidden></div>
   <div id="msg" class="empty">Loading results…</div>
   <div id="groups"></div>
@@ -219,6 +225,37 @@ function fmtRemain(ms){
   const pad=n=>String(n).padStart(2,'0');
   return days+'d '+pad(h)+':'+pad(m)+':'+pad(sec);
 }
+const STATIONS=['skiErg','sledPush','sledPull','burpeeBroadJumps','rowing','farmersCarry','sandbagLunges','wallBalls'];
+function ordinal(n){const v=n%100;if(v>=11&&v<=13)return n+'th';return n+(['th','st','nd','rd'][n%10]||'th');}
+function bestStation(e){
+  const rows=(e.splits||[]).filter(s=>STATIONS.includes(s.key)&&typeof s.place==='number');
+  if(!rows.length)return null;
+  rows.sort((a,b)=>a.place-b.place||STATIONS.indexOf(a.key)-STATIONS.indexOf(b.key));
+  return rows[0];
+}
+function bestLine(e){
+  const s=bestStation(e);
+  if(!s||!s.time)return '';
+  const team=e.splitsScope==='team';
+  return (team?'Best team station: ':'Best station: ')+s.label+' '+s.time+' ('+ordinal(s.place)+')';
+}
+function chicagoDay(now){
+  return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+}
+function tickBadges(){
+  const now=Date.now(),limit=3*60*60*1000;
+  document.querySelectorAll('#groups article').forEach(art=>{
+    const b=art.querySelector('.badge');
+    if(!b)return;
+    if(art.dataset.done==='1'||!art.dataset.start){b.hidden=true;return}
+    const elapsed=now-+art.dataset.start;
+    if(elapsed<0){b.hidden=true;return}
+    const waiting=elapsed>=limit;
+    b.hidden=false;
+    b.className='badge '+(waiting?'wait':'now');
+    b.textContent=waiting?'Awaiting results':'Racing now';
+  });
+}
 let nextKey='';
 function tickNext(){
   const box=$('nextRace');
@@ -323,7 +360,9 @@ function render(){
     const sub=[div,e.ageGroup&&'Age '+e.ageGroup,e.bib&&'Bib '+e.bib,e.startWave,e.teamName&&shownNames(e).join(', '),!e.teamName&&e.partner,listed,e.rank&&'Official rank '+e.rank+(e.rankAgeGroup?' · AG '+e.rankAgeGroup:''),e.status==='disqualified'&&'Disqualified',e.note].filter(Boolean).join(' · ');
     const time=finished(e)?fmtT(e.seconds):e.status==='disqualified'?'DQ':'Upcoming';
     const wait=!finished(e);
-    return '<article><div class="r"><span class="rk'+(wait?' wait':'')+'">–</span><div><span class="nm">'+esc(titleOf(e))+'</span>'+(sub?'<span class="sub">'+esc(sub)+'</span>':'')+'</div><span class="tm'+(wait?' wait':'')+'">'+esc(time)+'</span>'
+    const at=startAt(e);
+    const best=finished(e)?bestLine(e):'';
+    return '<article'+(at?' data-start="'+at.getTime()+'"':'')+' data-done="'+(finished(e)?'1':'0')+'"><div class="r"><span class="rk'+(wait?' wait':'')+'">–</span><div><span class="nm">'+esc(titleOf(e))+'</span><span class="badge" hidden></span>'+(best?'<span class="best">'+esc(best)+'</span>':'')+(sub?'<span class="sub">'+esc(sub)+'</span>':'')+'</div><span class="tm'+(wait?' wait':'')+'">'+esc(time)+'</span>'
       +(canWrite&&e.editable?'<span class="act"><button data-e="'+esc(e.id)+'">Edit</button><button data-d="'+esc(e.id)+'">Delete</button></span>':'')
       +'</div>'+splitPanel(e)+'</article>';
   };
@@ -344,7 +383,17 @@ function render(){
   if(!race.length&&!waiting.length){$('msg').hidden=false;$('msg').innerHTML='<b>No Nashville results yet</b>'+(canWrite?'Add a member\'s finish as results come in, or upload a CSV.':'Results will show here as Ozwell members finish.')}
   else if(!shown){$('msg').hidden=false;$('msg').innerHTML='<b>No matches</b>Try a different name or division.'}
   else $('msg').hidden=true;
+  const fin=entries.filter(finished).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||waveMin(a)-waveMin(b)||titleOf(a).localeCompare(titleOf(b)));
+  const raceAll=entries.filter(e=>!e.placeholder);
+  const complete=(raceAll.length>0&&raceAll.every(finished))||chicagoDay(new Date())>'2026-12-13';
+  $('recap').innerHTML=fin.length?'<section class="grp"><div class="gh"><h2>Ozwell recap</h2><span>'+(complete?'Complete':'In progress')+'</span></div>'+fin.map(e=>{
+    const div=(DIV_LABEL[e.division]||e.division)+(e.category?' · '+e.category:'');
+    const ranks=[e.rank&&'Rank '+e.rank,e.rankAgeGroup&&'AG '+e.rankAgeGroup].filter(Boolean).join(' · ');
+    const best=bestLine(e);
+    return '<article><div class="r recap-r"><div><span class="nm">'+esc(titleOf(e))+'</span><span class="sub">'+esc([dayL(e.date)||e.day,div,ranks].filter(Boolean).join(' · '))+'</span>'+(best?'<span class="best">'+esc(best)+'</span>':'')+'</div><span class="tm">'+fmtT(e.seconds)+'</span></div></article>';
+  }).join('')+'</section>':'';
   tickNext();
+  tickBadges();
 }
 function finIndex(rows,e){
   let n=0;
@@ -445,7 +494,7 @@ function fromDb(d){
   db.collection('results').onSnapshot(s=>{clearTimeout(timer);entries=s.docs.map(fromDb).filter(e=>e.members[0]&&typeof e.seconds==='number');render()},
     err=>{clearTimeout(timer);$('msg').innerHTML='<b>Couldn\'t load results</b>Refresh the page to try again.'});
 })();
-setInterval(tickNext,1000);
+setInterval(()=>{tickNext();tickBadges()},1000);
 setInterval(async()=>{
   if(typeof window.claude!=='undefined')return;
   try{
