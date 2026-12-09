@@ -3,10 +3,11 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-09T18:05:23+00:00",
+  "updated": "2026-12-09T18:07:35+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
+    "George Ferguson",
     "Lauren Littell",
     "Tyler Shorter",
     "Cooper Robinson",
@@ -511,6 +512,35 @@
       "memberSplits": [],
       "disqualified": "",
       "sourceUrl": "https://results.hyrox.com/season-9/?content=detail&fpid=list&pid=list&idp=LR3MS4JI5FF964_BNA&lang=EN_CAP&event=H_BNA26_OVERALL&num_results=100&pidp=ranking_nav",
+      "listedAs": []
+    },
+    {
+      "id": "LR3MS4JI5FD12D",
+      "status": "upcoming",
+      "division": "Open",
+      "divisionLabel": "Singles Open",
+      "category": "Men",
+      "ageGroup": "45-49",
+      "date": "2026-12-12",
+      "day": "Saturday",
+      "startWave": "10:30 HYROX MEN",
+      "bib": "103018",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "George Ferguson"
+      ],
+      "ozwellMembers": [
+        "George Ferguson"
+      ],
+      "splitsScope": "individual",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FD12D&lang=EN_CAP&event=H_LR3MS4JI1A86&num_results=100&pidp=upcoming_nav",
       "listedAs": []
     },
     {

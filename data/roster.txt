@@ -4,6 +4,7 @@
 # bib:NNNN keeps that bib when this athlete matches more than one entry in
 # the same division and category. !bib:NNNN is never this athlete.
 Felicity Stewart
+George Ferguson
 Lauren Littell bib:171050 !bib:125023
 Tyler Shorter
 Cooper Robinson
