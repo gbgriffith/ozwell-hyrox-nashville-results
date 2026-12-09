@@ -630,6 +630,51 @@ def base_id(idp: str) -> str:
     return re.sub(r"_[A-Z]{3}$", "", idp)
 
 
+OVERALL_BY_DIVISION = {
+    "Open": "H_BNA26_OVERALL",
+    "Adaptive": "HA_BNA26_OVERALL",
+    "Doubles": "HD_BNA26_OVERALL",
+    "Pro": "HPRO_BNA26_OVERALL",
+    "Pro Doubles": "HDP_BNA26_OVERALL",
+    "Relay": "HMR_BNA26_OVERALL",
+}
+
+
+def lookup_posted_result(client: Client, results_base: str, start: dict, known_events: set[str]):
+    """Open the public result detail for a start-list id.
+
+    The results name search often misses a doubles or relay team unless the
+    searched last name is the first partner. The detail page is still public
+    and is addressed by the same athlete id as the start list.
+    """
+    idp = base_id(start["idp"])
+    urls = []
+    overall = OVERALL_BY_DIVISION.get(start.get("division", ""))
+    if overall and overall in known_events:
+        urls.append(
+            f"{results_base}?content=detail&pid=list&idp={idp}_BNA&event={overall}&lang=EN_CAP"
+        )
+    daily = start.get("event") or ""
+    if daily and "OVERALL" not in daily:
+        urls.append(
+            f"{results_base}?content=detail&pid=list&idp={idp}&event={daily}&lang=EN_CAP"
+        )
+    best = None
+    best_url = None
+    for url in urls:
+        try:
+            parsed = parse_detail(client.get(url))
+        except FetchError:
+            continue
+        if not parse_seconds((parsed.get("meta") or {}).get("Overall Time")):
+            continue
+        if best is None or "OVERALL" in url:
+            best, best_url = parsed, url
+            if "OVERALL" in url:
+                break
+    return best, best_url
+
+
 def absolute_href(base: str, href: str) -> str:
     if href.startswith("http"):
         return href
@@ -845,6 +890,20 @@ def build(client: Client) -> dict:
                 )
         if not claim_hits:
             continue
+        posted_url = None
+        has_time = parse_seconds(meta.get("Overall Time")) or (
+            result and parse_seconds(result.get("time"))
+        )
+        if start and not has_time:
+            known_events = {event for event, _division, _day in confirmed}
+            posted, posted_url = lookup_posted_result(client, results_base, start, known_events)
+            if posted:
+                detail = posted
+                meta = posted["meta"]
+                if meta.get("Age Group"):
+                    age = meta["Age Group"]
+                if meta.get("Bib Number"):
+                    bib = meta["Bib Number"]
         seconds = parse_seconds(meta.get("Overall Time")) or parse_seconds((result or {}).get("time"))
         rank = None
         rank_text = meta.get("Rank (M/W)", "")
@@ -888,8 +947,8 @@ def build(client: Client) -> dict:
                 team_name = team_name or listed
         disqual = meta.get("Disqual Reason", "")
         status = "finished" if seconds and not disqual else ("disqualified" if disqual else "upcoming")
-        source = (result or start)["sourceUrl"]
-        if result and "content=detail" not in source:
+        source = posted_url or (result or start)["sourceUrl"]
+        if result and not posted_url and "content=detail" not in source:
             source = result["sourceUrl"]
         entry = {
             "id": base_id(anchor["idp"]),
