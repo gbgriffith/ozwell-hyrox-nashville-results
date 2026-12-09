@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-09T18:15:17+00:00",
+  "updated": "2026-12-09T18:27:40+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -14,6 +14,7 @@
     "Gina Love",
     "Grace Griffith",
     "Cassity Clay",
+    "Chris Brock",
     "Amanda Grom",
     "Heather Hunt",
     "Riley Reimschisel",
@@ -42,6 +43,16 @@
       "excludeBibs": [
         "125023"
       ]
+    },
+    {
+      "name": "Chris Brock",
+      "aliases": [
+        "Christopher Brock"
+      ],
+      "bibs": [
+        "175004"
+      ],
+      "excludeBibs": []
     },
     {
       "name": "Heather Hunt",
@@ -927,6 +938,36 @@
       "memberSplits": [],
       "disqualified": "",
       "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FD20D&lang=EN_CAP&event=HD_LR3MS4JI1A87&num_results=100&pidp=upcoming_nav",
+      "listedAs": []
+    },
+    {
+      "id": "LR3MS4JI5FD998",
+      "status": "upcoming",
+      "division": "Doubles",
+      "divisionLabel": "Doubles",
+      "category": "Men",
+      "ageGroup": "45-49",
+      "date": "2026-12-13",
+      "day": "Sunday",
+      "startWave": "17:50 HYROX DOUBLES MEN",
+      "bib": "175004",
+      "time": "",
+      "seconds": null,
+      "rank": null,
+      "rankAgeGroup": null,
+      "teamName": "",
+      "members": [
+        "Chris Brock",
+        "John Krutz"
+      ],
+      "ozwellMembers": [
+        "Chris Brock"
+      ],
+      "splitsScope": "team",
+      "splits": [],
+      "memberSplits": [],
+      "disqualified": "",
+      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FD998&lang=EN_CAP&event=HD_LR3MS4JI1A87&num_results=100&pidp=upcoming_nav",
       "listedAs": []
     }
   ],
