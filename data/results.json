@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-09T19:19:09+00:00",
+  "updated": "2026-12-09T20:17:06+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -306,7 +306,7 @@
           "label": "SkiErg",
           "time": "4:14",
           "seconds": 254,
-          "place": 71
+          "place": 73
         },
         {
           "key": "run2",
@@ -376,7 +376,7 @@
           "label": "Farmers Carry",
           "time": "1:42",
           "seconds": 102,
-          "place": 48
+          "place": 49
         },
         {
           "key": "run7",
