@@ -2,7 +2,7 @@
 
 Results board for 18 Ozwell Fitness athletes racing HYROX Nashville (Music City Center, Dec 9–13, 2026). The page reads `data/results.json` on load. Nobody has to upload a file for the public site.
 
-Entries are grouped by race day, Wednesday through Sunday, and ordered by start wave. Someone who races more than once appears under each day. Anyone with no Nashville start list or result is listed at the bottom as “Not raced yet.” Split times open under the row. The header still shows the fastest finish in each division on its own, so a relay time is not compared with a singles time.
+A countdown at the top shows the next tracked start. Wave times are read as Central time and displayed in Eastern time, with Central time in parentheses. Entries are grouped by race day, Wednesday through Sunday, and ordered by start wave. Someone who races more than once appears under each day. Anyone with no Nashville start list or result is listed at the bottom as “Not raced yet.” Split times open under the row. The header still shows the fastest finish in each division on its own, so a relay time is not compared with a singles time.
 
 Doubles and relay rows are team entries. The finish and the splits belong to the team. When the official page publishes per-leg splits, those are shown under each member’s name.
 

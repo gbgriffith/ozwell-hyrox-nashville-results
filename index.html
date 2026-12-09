@@ -40,10 +40,22 @@ a{color:var(--cool)}
 .stat span{font-size:14px;color:#D5E1DD}
 .stat.fast{max-width:18rem}
 .stat.fast b{font-size:clamp(22px,3vw,32px)}
+.next{margin-top:22px;padding-top:16px;border-top:1px solid rgba(213,225,221,.35)}
+.next-k{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#D5E1DD}
+.next-count{margin:4px 0 8px;font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.next.done .next-count{font-size:clamp(26px,4vw,36px)}
+.next-list{margin:0;padding:0;list-style:none}
+.next-list li{margin:0 0 6px}
+.next-when{margin:2px 0 0;color:#D5E1DD;font-size:14px}
 </style>
 <header class="hero band"><div class="wrap">
   <h1>Ozwell at HYROX Nashville</h1>
   <p>Music City Center · December 9–13, 2026</p>
+  <div class="next" id="nextRace" hidden>
+    <p class="next-k" id="nextKicker">Next start</p>
+    <p class="next-count" id="nextCount" aria-hidden="true">–</p>
+    <div id="nextDetail"></div>
+  </div>
   <div class="stats" id="statRow">
     <div class="stat"><b id="sRes">–</b><span>finishes posted</span></div>
     <div class="stat"><b id="sAth">–</b><span>Ozwell athletes</span></div>
@@ -180,6 +192,64 @@ function titleOf(e){
   return names.join(' & ');
 }
 const waveMin=e=>{const m=/^(\d{1,2}):(\d{2})/.exec(e.startWave||'');return m?(+m[1])*60+(+m[2]):9999};
+function zonedToDate(iso,hh,mm,timeZone){
+  const [y,mo,d]=iso.split('-').map(Number);
+  const utc=new Date(Date.UTC(y,mo-1,d,hh,mm,0));
+  const fmt=new Intl.DateTimeFormat('en-US',{timeZone,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const parts=Object.fromEntries(fmt.formatToParts(utc).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+  const hour=+parts.hour%24;
+  const asIf=Date.UTC(+parts.year,+parts.month-1,+parts.day,hour,+parts.minute,+parts.second);
+  return new Date(utc.getTime()-(asIf-utc.getTime()));
+}
+function startAt(e){
+  const m=/^(\d{1,2}):(\d{2})/.exec(e.startWave||'');
+  if(!e.date||!m)return null;
+  return zonedToDate(e.date,+m[1],+m[2],'America/Chicago');
+}
+function zoneClock(date,tz){
+  return new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit',hour12:true}).format(date);
+}
+function zoneDay(date,tz){
+  return new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric'}).format(date);
+}
+function fmtRemain(ms){
+  const s=Math.max(0,Math.floor(ms/1000));
+  const days=Math.floor(s/86400);
+  const h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+  const pad=n=>String(n).padStart(2,'0');
+  return days+'d '+pad(h)+':'+pad(m)+':'+pad(sec);
+}
+let nextKey='';
+function tickNext(){
+  const box=$('nextRace');
+  if(!box)return;
+  const now=Date.now();
+  const upcoming=entries.map(e=>({e,at:startAt(e)})).filter(x=>x.at&&x.at.getTime()>now);
+  if(!entries.length){box.hidden=true;return}
+  box.hidden=false;
+  if(!upcoming.length){
+    box.classList.add('done');
+    $('nextKicker').textContent='';
+    $('nextCount').textContent='All races done';
+    $('nextDetail').innerHTML='';
+    nextKey='done';
+    return;
+  }
+  box.classList.remove('done');
+  const soon=Math.min(...upcoming.map(x=>x.at.getTime()));
+  const wave=upcoming.filter(x=>x.at.getTime()===soon);
+  $('nextKicker').textContent=wave.length>1?'Next start · '+wave.length+' races':'Next start';
+  $('nextCount').textContent=fmtRemain(soon-now);
+  const key=soon+'|'+wave.map(x=>x.e.id).join(',');
+  if(key===nextKey)return;
+  nextKey=key;
+  const when=wave[0].at;
+  const whenText=zoneDay(when,'America/New_York')+', '+zoneClock(when,'America/New_York')+' ET ('+zoneClock(when,'America/Chicago')+' CT)';
+  $('nextDetail').innerHTML='<ul class="next-list">'+wave.map(({e})=>{
+    const div=(DIV_LABEL[e.division]||e.division)+(e.category?' · '+e.category:'');
+    return '<li><span class="nm">'+esc(titleOf(e))+'</span> <span class="sub">'+esc(div)+'</span></li>';
+  }).join('')+'</ul><p class="next-when">'+esc(whenText)+'</p>';
+}
 function peopleOf(e){
   const names=[...(e.members||[]),...(e.ozwellMembers||[])];
   if(e.teamName)names.push(e.teamName);
@@ -274,6 +344,7 @@ function render(){
   if(!race.length&&!waiting.length){$('msg').hidden=false;$('msg').innerHTML='<b>No Nashville results yet</b>'+(canWrite?'Add a member\'s finish as results come in, or upload a CSV.':'Results will show here as Ozwell members finish.')}
   else if(!shown){$('msg').hidden=false;$('msg').innerHTML='<b>No matches</b>Try a different name or division.'}
   else $('msg').hidden=true;
+  tickNext();
 }
 function finIndex(rows,e){
   let n=0;
@@ -364,6 +435,7 @@ function fromDb(d){
       entries=csvRows.map(csvEntry);
     }
     render();
+    tickNext();
     return}
   const timer=setTimeout(()=>{if(!entries.length)$('msg').innerHTML='<b>Still loading…</b>Check your connection or sign in to Claude.'},10000);
   db=await claude.use('db');const user=await claude.use('user');
@@ -373,6 +445,21 @@ function fromDb(d){
   db.collection('results').onSnapshot(s=>{clearTimeout(timer);entries=s.docs.map(fromDb).filter(e=>e.members[0]&&typeof e.seconds==='number');render()},
     err=>{clearTimeout(timer);$('msg').innerHTML='<b>Couldn\'t load results</b>Refresh the page to try again.'});
 })();
+setInterval(tickNext,1000);
+setInterval(async()=>{
+  if(typeof window.claude!=='undefined')return;
+  try{
+    const r=await fetch('data/results.json',{cache:'no-store'});
+    if(!r.ok)return;
+    const data=await r.json();
+    if(!Array.isArray(data.entries))return;
+    roster=Array.isArray(data.roster)?data.roster:roster;
+    showRoster=true;
+    official=data.officialResults;
+    entries=data.entries.map(e=>({placeholder:false,editable:false,memberSplits:[],splits:[],members:[],ozwellMembers:[],...e}));
+    render();
+  }catch(e){}
+},60*60*1000);
 }
 </script>
 </body>
