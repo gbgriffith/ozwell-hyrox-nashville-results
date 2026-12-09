@@ -239,31 +239,28 @@ function render(){
   $('tabs').innerHTML=['All',...present].map(d=>'<button class="tab" role="tab" aria-selected="'+(d===tab)+'" data-t="'+esc(d)+'">'+esc(TAB_LABEL[d]||d)+'<small>'+tabCounts(d)+'</small></button>').join('');
 
   const q=$('q').value.trim().toLowerCase();
-  const hit=(e,extra)=>!q||[titleOf(e),...(peopleOf(e)),e.note,e.startWave,extra].join(' ').toLowerCase().includes(q);
+  const hit=e=>!q||[titleOf(e),...(peopleOf(e)),e.division,e.category,e.note,e.startWave,e.day].join(' ').toLowerCase().includes(q);
   const list=race.filter(e=>(tab==='All'||e.division===tab)&&hit(e));
-  const groups=[];
-  for(const d of DIVS)for(const c of ['',...CATS]){
-    const g=list.filter(e=>e.division===d&&(e.category||'')===c);
-    if(!g.length)continue;
-    const fin=g.filter(finished).sort((a,b)=>a.seconds-b.seconds);
-    const rest=g.filter(e=>!finished(e)).sort((a,b)=>waveMin(a)-waveMin(b)||titleOf(a).localeCompare(titleOf(b)));
-    groups.push({d,c,rows:fin.concat(rest),fin:fin.length});
-  }
+  const byStart=(a,b)=>waveMin(a)-waveMin(b)||titleOf(a).localeCompare(titleOf(b));
+  const dayHeads=[['2026-12-09','Wednesday, Dec 9'],['2026-12-10','Thursday, Dec 10'],['2026-12-11','Friday, Dec 11'],['2026-12-12','Saturday, Dec 12'],['2026-12-13','Sunday, Dec 13']];
+  const groups=dayHeads.map(([iso,label])=>({label,rows:list.filter(e=>e.date===iso).sort(byStart)})).filter(g=>g.rows.length);
+  const undated=list.filter(e=>!dayHeads.some(([iso])=>iso===e.date)).sort(byStart);
+  if(undated.length)groups.push({label:'Day not listed',rows:undated});
   let shown=groups.reduce((n,g)=>n+g.rows.length,0);
-  const html=groups.map(({d,c,rows,fin})=>{
-    const label=(DIV_LABEL[d]||d)+(c?' · '+c:'');
-    const count=fin?(fin+(fin===1?' finish':' finishes')):'On the start list';
-    return '<section class="grp"><div class="gh"><h2>'+esc(label)+'</h2><span>'+count+'</span></div>'
-      +rows.map((e,i)=>{
-        const place=finished(e)?finIndex(rows,e):null;
-        const listed=(e.listedAs||[]).map(x=>x.roster+' listed as '+x.official);
-        const sub=[dayL(e.date)||e.day,e.ageGroup&&'Age '+e.ageGroup,e.bib&&'Bib '+e.bib,e.teamName&&shownNames(e).join(', '),!e.teamName&&e.partner,listed.join('; '),e.rank&&'Official rank '+e.rank+(e.rankAgeGroup?' · AG '+e.rankAgeGroup:''),!finished(e)&&e.startWave,e.status==='disqualified'&&'Disqualified',e.note].filter(Boolean).join(' · ');
-        const time=finished(e)?fmtT(e.seconds):e.status==='disqualified'?'DQ':e.placeholder?'Not raced yet':'Upcoming';
-        const wait=!finished(e);
-        return '<article><div class="r"><span class="rk'+(place===1?' win':'')+(wait?' wait':'')+'">'+(place||'–')+'</span><div><span class="nm">'+esc(titleOf(e))+'</span>'+(sub?'<span class="sub">'+esc(sub)+'</span>':'')+'</div><span class="tm'+(wait?' wait':'')+'">'+esc(time)+'</span>'
-          +(canWrite&&e.editable?'<span class="act"><button data-e="'+esc(e.id)+'">Edit</button><button data-d="'+esc(e.id)+'">Delete</button></span>':'')
-          +'</div>'+splitPanel(e)+'</article>';
-      }).join('')+'</section>';
+  const rowHtml=e=>{
+    const listed=(e.listedAs||[]).map(x=>x.roster+' listed as '+x.official).join('; ');
+    const div=(DIV_LABEL[e.division]||e.division)+(e.category?' · '+e.category:'');
+    const sub=[div,e.ageGroup&&'Age '+e.ageGroup,e.bib&&'Bib '+e.bib,e.startWave,e.teamName&&shownNames(e).join(', '),!e.teamName&&e.partner,listed,e.rank&&'Official rank '+e.rank+(e.rankAgeGroup?' · AG '+e.rankAgeGroup:''),e.status==='disqualified'&&'Disqualified',e.note].filter(Boolean).join(' · ');
+    const time=finished(e)?fmtT(e.seconds):e.status==='disqualified'?'DQ':'Upcoming';
+    const wait=!finished(e);
+    return '<article><div class="r"><span class="rk'+(wait?' wait':'')+'">–</span><div><span class="nm">'+esc(titleOf(e))+'</span>'+(sub?'<span class="sub">'+esc(sub)+'</span>':'')+'</div><span class="tm'+(wait?' wait':'')+'">'+esc(time)+'</span>'
+      +(canWrite&&e.editable?'<span class="act"><button data-e="'+esc(e.id)+'">Edit</button><button data-d="'+esc(e.id)+'">Delete</button></span>':'')
+      +'</div>'+splitPanel(e)+'</article>';
+  };
+  const html=groups.map(({label,rows})=>{
+    const fin=rows.filter(finished).length;
+    const count=rows.length+(rows.length===1?' race':' races')+(fin?' · '+fin+(fin===1?' finish':' finishes'):'');
+    return '<section class="grp"><div class="gh"><h2>'+esc(label)+'</h2><span>'+count+'</span></div>'+rows.map(rowHtml).join('')+'</section>';
   }).join('');
 
   const scheduled=new Set();
