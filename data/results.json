@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-09T18:43:06+00:00",
+  "updated": "2026-12-09T18:53:30+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -60,7 +60,11 @@
       "aliases": [
         "Callie Walerko",
         "Kali Walerko",
-        "Kallie Walerko"
+        "Kallie Walerko",
+        "Cali Morales",
+        "Callie Morales",
+        "Kali Morales",
+        "Kallie Morales"
       ],
       "bibs": [],
       "excludeBibs": []
