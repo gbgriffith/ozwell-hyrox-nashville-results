@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-09T20:17:06+00:00",
+  "updated": "2026-12-10T00:16:24+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -435,7 +435,7 @@
     },
     {
       "id": "LR3MS4JI5FDA9F",
-      "status": "upcoming",
+      "status": "finished",
       "division": "Open",
       "divisionLabel": "Singles Open",
       "category": "Women",
@@ -444,10 +444,10 @@
       "day": "Wednesday",
       "startWave": "15:50 HYROX WOMEN",
       "bib": "155011",
-      "time": "",
-      "seconds": null,
-      "rank": null,
-      "rankAgeGroup": null,
+      "time": "1:30:28",
+      "seconds": 5428,
+      "rank": 102,
+      "rankAgeGroup": 21,
       "teamName": "",
       "members": [
         "Cheyenn Wright"
@@ -456,10 +456,144 @@
         "Cheyenn Wright"
       ],
       "splitsScope": "individual",
-      "splits": [],
+      "splits": [
+        {
+          "key": "run1",
+          "label": "Run 1",
+          "time": "4:11",
+          "seconds": 251,
+          "place": null
+        },
+        {
+          "key": "skiErg",
+          "label": "SkiErg",
+          "time": "5:04",
+          "seconds": 304,
+          "place": 13
+        },
+        {
+          "key": "run2",
+          "label": "Run 2",
+          "time": "6:08",
+          "seconds": 368,
+          "place": null
+        },
+        {
+          "key": "sledPush",
+          "label": "Sled Push",
+          "time": "3:16",
+          "seconds": 196,
+          "place": 29
+        },
+        {
+          "key": "run3",
+          "label": "Run 3",
+          "time": "4:27",
+          "seconds": 267,
+          "place": null
+        },
+        {
+          "key": "sledPull",
+          "label": "Sled Pull",
+          "time": "5:38",
+          "seconds": 338,
+          "place": 27
+        },
+        {
+          "key": "run4",
+          "label": "Run 4",
+          "time": "6:07",
+          "seconds": 367,
+          "place": null
+        },
+        {
+          "key": "burpeeBroadJumps",
+          "label": "Burpee Broad Jumps",
+          "time": "5:49",
+          "seconds": 349,
+          "place": 16
+        },
+        {
+          "key": "run5",
+          "label": "Run 5",
+          "time": "7:19",
+          "seconds": 439,
+          "place": null
+        },
+        {
+          "key": "rowing",
+          "label": "Rowing",
+          "time": "5:22",
+          "seconds": 322,
+          "place": 20
+        },
+        {
+          "key": "run6",
+          "label": "Run 6",
+          "time": "6:07",
+          "seconds": 367,
+          "place": null
+        },
+        {
+          "key": "farmersCarry",
+          "label": "Farmers Carry",
+          "time": "2:03",
+          "seconds": 123,
+          "place": 20
+        },
+        {
+          "key": "run7",
+          "label": "Run 7",
+          "time": "6:39",
+          "seconds": 399,
+          "place": null
+        },
+        {
+          "key": "sandbagLunges",
+          "label": "Sandbag Lunges",
+          "time": "4:04",
+          "seconds": 244,
+          "place": 7
+        },
+        {
+          "key": "run8",
+          "label": "Run 8",
+          "time": "6:49",
+          "seconds": 409,
+          "place": null
+        },
+        {
+          "key": "wallBalls",
+          "label": "Wall Balls",
+          "time": "3:53",
+          "seconds": 233,
+          "place": 2
+        },
+        {
+          "key": "roxzone",
+          "label": "Roxzone",
+          "time": "7:38",
+          "seconds": 458,
+          "place": null
+        },
+        {
+          "key": "runTotal",
+          "label": "Run total",
+          "time": "47:45",
+          "seconds": 2865,
+          "place": 25
+        },
+        {
+          "key": "bestRunLap",
+          "label": "Best run lap",
+          "time": "4:27",
+          "seconds": 267,
+          "place": 9
+        }
+      ],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FDA9F&lang=EN_CAP&event=H_LR3MS4JI1A83&num_results=100&pidp=upcoming_nav",
+      "sourceUrl": "https://results.hyrox.com/season-9/?content=detail&fpid=list&pid=list&idp=LR3MS4JI5FDA9F_BNA&lang=EN_CAP&event=H_BNA26_OVERALL&num_results=100&pidp=ranking_nav",
       "listedAs": []
     },
     {
