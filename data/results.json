@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-10T19:22:21+00:00",
+  "updated": "2026-12-10T20:18:45+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -455,8 +455,8 @@
       "bib": "111017",
       "time": "1:15:29",
       "seconds": 4529,
-      "rank": 337,
-      "rankAgeGroup": 100,
+      "rank": 341,
+      "rankAgeGroup": 103,
       "teamName": "",
       "members": [
         "Kayne Root",
@@ -479,7 +479,7 @@
           "label": "SkiErg",
           "time": "4:14",
           "seconds": 254,
-          "place": 156
+          "place": 164
         },
         {
           "key": "run2",
@@ -535,7 +535,7 @@
           "label": "Rowing",
           "time": "4:30",
           "seconds": 270,
-          "place": 96
+          "place": 97
         },
         {
           "key": "run6",
@@ -549,7 +549,7 @@
           "label": "Farmers Carry",
           "time": "1:42",
           "seconds": 102,
-          "place": 120
+          "place": 125
         },
         {
           "key": "run7",
@@ -563,7 +563,7 @@
           "label": "Sandbag Lunges",
           "time": "3:24",
           "seconds": 204,
-          "place": 99
+          "place": 101
         },
         {
           "key": "run8",
@@ -577,7 +577,7 @@
           "label": "Wall Balls",
           "time": "4:15",
           "seconds": 255,
-          "place": 101
+          "place": 105
         },
         {
           "key": "roxzone",
@@ -591,14 +591,14 @@
           "label": "Run total",
           "time": "44:32",
           "seconds": 2672,
-          "place": 121
+          "place": 125
         },
         {
           "key": "bestRunLap",
           "label": "Best run lap",
           "time": "5:03",
           "seconds": 303,
-          "place": 117
+          "place": 121
         }
       ],
       "memberSplits": [],
@@ -806,7 +806,7 @@
           "label": "SkiErg",
           "time": "3:55",
           "seconds": 235,
-          "place": 34
+          "place": 35
         },
         {
           "key": "run2",
@@ -820,7 +820,7 @@
           "label": "Sled Push",
           "time": "1:45",
           "seconds": 105,
-          "place": 97
+          "place": 99
         },
         {
           "key": "run3",
@@ -876,7 +876,7 @@
           "label": "Farmers Carry",
           "time": "1:24",
           "seconds": 84,
-          "place": 27
+          "place": 28
         },
         {
           "key": "run7",
@@ -965,7 +965,7 @@
     },
     {
       "id": "LR3MS4JI5FFFE7",
-      "status": "upcoming",
+      "status": "finished",
       "division": "Doubles",
       "divisionLabel": "Doubles",
       "category": "Women",
@@ -974,10 +974,10 @@
       "day": "Thursday",
       "startWave": "12:50 HYROX DOUBLES WOMEN",
       "bib": "125041",
-      "time": "",
-      "seconds": null,
-      "rank": null,
-      "rankAgeGroup": null,
+      "time": "1:21:15",
+      "seconds": 4875,
+      "rank": 79,
+      "rankAgeGroup": 27,
       "teamName": "",
       "members": [
         "Meagan Morgan",
@@ -987,15 +987,149 @@
         "Felicity Stewart"
       ],
       "splitsScope": "team",
-      "splits": [],
+      "splits": [
+        {
+          "key": "run1",
+          "label": "Run 1",
+          "time": "5:26",
+          "seconds": 326,
+          "place": null
+        },
+        {
+          "key": "skiErg",
+          "label": "SkiErg",
+          "time": "4:34",
+          "seconds": 274,
+          "place": 80
+        },
+        {
+          "key": "run2",
+          "label": "Run 2",
+          "time": "5:13",
+          "seconds": 313,
+          "place": null
+        },
+        {
+          "key": "sledPush",
+          "label": "Sled Push",
+          "time": "2:02",
+          "seconds": 122,
+          "place": 250
+        },
+        {
+          "key": "run3",
+          "label": "Run 3",
+          "time": "6:01",
+          "seconds": 361,
+          "place": null
+        },
+        {
+          "key": "sledPull",
+          "label": "Sled Pull",
+          "time": "3:52",
+          "seconds": 232,
+          "place": 147
+        },
+        {
+          "key": "run4",
+          "label": "Run 4",
+          "time": "5:49",
+          "seconds": 349,
+          "place": null
+        },
+        {
+          "key": "burpeeBroadJumps",
+          "label": "Burpee Broad Jumps",
+          "time": "4:28",
+          "seconds": 268,
+          "place": 185
+        },
+        {
+          "key": "run5",
+          "label": "Run 5",
+          "time": "5:52",
+          "seconds": 352,
+          "place": null
+        },
+        {
+          "key": "rowing",
+          "label": "Rowing",
+          "time": "4:52",
+          "seconds": 292,
+          "place": 52
+        },
+        {
+          "key": "run6",
+          "label": "Run 6",
+          "time": "5:52",
+          "seconds": 352,
+          "place": null
+        },
+        {
+          "key": "farmersCarry",
+          "label": "Farmers Carry",
+          "time": "1:44",
+          "seconds": 104,
+          "place": 94
+        },
+        {
+          "key": "run7",
+          "label": "Run 7",
+          "time": "5:47",
+          "seconds": 347,
+          "place": null
+        },
+        {
+          "key": "sandbagLunges",
+          "label": "Sandbag Lunges",
+          "time": "3:46",
+          "seconds": 226,
+          "place": 96
+        },
+        {
+          "key": "run8",
+          "label": "Run 8",
+          "time": "5:46",
+          "seconds": 346,
+          "place": null
+        },
+        {
+          "key": "wallBalls",
+          "label": "Wall Balls",
+          "time": "4:19",
+          "seconds": 259,
+          "place": 75
+        },
+        {
+          "key": "roxzone",
+          "label": "Roxzone",
+          "time": "6:01",
+          "seconds": 361,
+          "place": 52
+        },
+        {
+          "key": "runTotal",
+          "label": "Run total",
+          "time": "45:42",
+          "seconds": 2742,
+          "place": 81
+        },
+        {
+          "key": "bestRunLap",
+          "label": "Best run lap",
+          "time": "5:13",
+          "seconds": 313,
+          "place": 108
+        }
+      ],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFFE7&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav",
+      "sourceUrl": "https://results.hyrox.com/season-9/?content=detail&pid=list&idp=LR3MS4JI5FFFE7&event=HD_LR3MS4JI1A84&lang=EN_CAP",
       "listedAs": []
     },
     {
       "id": "LR3MS4JI5FDF6F",
-      "status": "upcoming",
+      "status": "finished",
       "division": "Doubles",
       "divisionLabel": "Doubles",
       "category": "Women",
@@ -1004,10 +1138,10 @@
       "day": "Thursday",
       "startWave": "12:50 HYROX DOUBLES WOMEN",
       "bib": "125010",
-      "time": "",
-      "seconds": null,
-      "rank": null,
-      "rankAgeGroup": null,
+      "time": "1:15:29",
+      "seconds": 4529,
+      "rank": 103,
+      "rankAgeGroup": 32,
       "teamName": "",
       "members": [
         "Michelle Blok",
@@ -1018,10 +1152,144 @@
         "Megan Nave"
       ],
       "splitsScope": "team",
-      "splits": [],
+      "splits": [
+        {
+          "key": "run1",
+          "label": "Run 1",
+          "time": "5:09",
+          "seconds": 309,
+          "place": null
+        },
+        {
+          "key": "skiErg",
+          "label": "SkiErg",
+          "time": "4:22",
+          "seconds": 262,
+          "place": 15
+        },
+        {
+          "key": "run2",
+          "label": "Run 2",
+          "time": "5:09",
+          "seconds": 309,
+          "place": null
+        },
+        {
+          "key": "sledPush",
+          "label": "Sled Push",
+          "time": "1:54",
+          "seconds": 114,
+          "place": 128
+        },
+        {
+          "key": "run3",
+          "label": "Run 3",
+          "time": "5:20",
+          "seconds": 320,
+          "place": null
+        },
+        {
+          "key": "sledPull",
+          "label": "Sled Pull",
+          "time": "3:31",
+          "seconds": 211,
+          "place": 40
+        },
+        {
+          "key": "run4",
+          "label": "Run 4",
+          "time": "5:29",
+          "seconds": 329,
+          "place": null
+        },
+        {
+          "key": "burpeeBroadJumps",
+          "label": "Burpee Broad Jumps",
+          "time": "3:26",
+          "seconds": 206,
+          "place": 39
+        },
+        {
+          "key": "run5",
+          "label": "Run 5",
+          "time": "5:32",
+          "seconds": 332,
+          "place": null
+        },
+        {
+          "key": "rowing",
+          "label": "Rowing",
+          "time": "4:43",
+          "seconds": 283,
+          "place": 14
+        },
+        {
+          "key": "run6",
+          "label": "Run 6",
+          "time": "5:27",
+          "seconds": 327,
+          "place": null
+        },
+        {
+          "key": "farmersCarry",
+          "label": "Farmers Carry",
+          "time": "1:56",
+          "seconds": 116,
+          "place": 121
+        },
+        {
+          "key": "run7",
+          "label": "Run 7",
+          "time": "5:29",
+          "seconds": 329,
+          "place": null
+        },
+        {
+          "key": "sandbagLunges",
+          "label": "Sandbag Lunges",
+          "time": "3:21",
+          "seconds": 201,
+          "place": 39
+        },
+        {
+          "key": "run8",
+          "label": "Run 8",
+          "time": "5:58",
+          "seconds": 358,
+          "place": null
+        },
+        {
+          "key": "wallBalls",
+          "label": "Wall Balls",
+          "time": "3:29",
+          "seconds": 209,
+          "place": 10
+        },
+        {
+          "key": "roxzone",
+          "label": "Roxzone",
+          "time": "5:22",
+          "seconds": 322,
+          "place": null
+        },
+        {
+          "key": "runTotal",
+          "label": "Run total",
+          "time": "43:29",
+          "seconds": 2609,
+          "place": 38
+        },
+        {
+          "key": "bestRunLap",
+          "label": "Best run lap",
+          "time": "5:09",
+          "seconds": 309,
+          "place": 42
+        }
+      ],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FDF6F&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav",
+      "sourceUrl": "https://results.hyrox.com/season-9/?content=detail&fpid=list&pid=list&idp=LR3MS4JI5FDF6F_BNA&lang=EN_CAP&event=HD_BNA26_OVERALL&num_results=100&pidp=ranking_nav",
       "listedAs": []
     },
     {
@@ -1607,7 +1875,7 @@
       "category": "Men",
       "day": "Thursday",
       "startWave": "12:00 HYROX DOUBLES MEN",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FE109&lang=EN_CAP&event=HD_LR3MS4JI1A84&num_results=100&pidp=upcoming_nav",
+      "sourceUrl": "https://results.hyrox.com/season-9/?content=detail&fpid=list&pid=list&idp=LR3MS4JI5FE109_BNA&lang=EN_CAP&event=HD_BNA26_OVERALL&num_results=100&pidp=ranking_nav",
       "reason": "Bib 120001 is excluded for Jeremy Johnson in data/roster.txt."
     },
     {
