@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-10T02:16:07+00:00",
+  "updated": "2026-12-10T15:13:01+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -119,8 +119,8 @@
       "bib": "83034",
       "time": "1:15:30",
       "seconds": 4530,
-      "rank": 70,
-      "rankAgeGroup": 18,
+      "rank": 89,
+      "rankAgeGroup": 24,
       "teamName": "",
       "members": [
         "Nathan Hermon"
@@ -142,7 +142,7 @@
           "label": "SkiErg",
           "time": "4:14",
           "seconds": 254,
-          "place": 9
+          "place": 13
         },
         {
           "key": "run2",
@@ -156,7 +156,7 @@
           "label": "Sled Push",
           "time": "2:29",
           "seconds": 149,
-          "place": 16
+          "place": 21
         },
         {
           "key": "run3",
@@ -170,7 +170,7 @@
           "label": "Sled Pull",
           "time": "3:55",
           "seconds": 235,
-          "place": 18
+          "place": 24
         },
         {
           "key": "run4",
@@ -184,7 +184,7 @@
           "label": "Burpee Broad Jumps",
           "time": "5:00",
           "seconds": 300,
-          "place": 28
+          "place": 34
         },
         {
           "key": "run5",
@@ -198,7 +198,7 @@
           "label": "Rowing",
           "time": "4:22",
           "seconds": 262,
-          "place": 5
+          "place": 9
         },
         {
           "key": "run6",
@@ -212,7 +212,7 @@
           "label": "Farmers Carry",
           "time": "2:10",
           "seconds": 130,
-          "place": 39
+          "place": 45
         },
         {
           "key": "run7",
@@ -226,7 +226,7 @@
           "label": "Sandbag Lunges",
           "time": "4:41",
           "seconds": 281,
-          "place": 23
+          "place": 29
         },
         {
           "key": "run8",
@@ -240,7 +240,7 @@
           "label": "Wall Balls",
           "time": "5:19",
           "seconds": 319,
-          "place": 14
+          "place": 19
         },
         {
           "key": "roxzone",
@@ -254,14 +254,14 @@
           "label": "Run total",
           "time": "38:18",
           "seconds": 2298,
-          "place": 19
+          "place": 25
         },
         {
           "key": "bestRunLap",
           "label": "Best run lap",
           "time": "4:29",
           "seconds": 269,
-          "place": 24
+          "place": 30
         }
       ],
       "memberSplits": [],
@@ -1254,7 +1254,7 @@
       "category": "Mixed",
       "day": "Wednesday",
       "startWave": "20:10 HYROX DOUBLES MIXED",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FEE28&lang=EN_CAP&event=HD_LR3MS4JI1A83&num_results=100&pidp=upcoming_nav",
+      "sourceUrl": "https://results.hyrox.com/season-9/?content=detail&fpid=list&pid=list&idp=LR3MS4JI5FEE28_BNA&lang=EN_CAP&event=HD_BNA26_OVERALL&num_results=100&pidp=ranking_nav",
       "reason": "Bib 201015 is excluded for Shelly Johnson in data/roster.txt."
     },
     {
