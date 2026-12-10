@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-10T01:19:26+00:00",
+  "updated": "2026-12-10T02:16:07+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -446,8 +446,8 @@
       "bib": "155011",
       "time": "1:30:28",
       "seconds": 5428,
-      "rank": 146,
-      "rankAgeGroup": 31,
+      "rank": 163,
+      "rankAgeGroup": 36,
       "teamName": "",
       "members": [
         "Cheyenn Wright"
@@ -469,7 +469,7 @@
           "label": "SkiErg",
           "time": "5:04",
           "seconds": 304,
-          "place": 18
+          "place": 24
         },
         {
           "key": "run2",
@@ -483,7 +483,7 @@
           "label": "Sled Push",
           "time": "3:16",
           "seconds": 196,
-          "place": 64
+          "place": 90
         },
         {
           "key": "run3",
@@ -497,7 +497,7 @@
           "label": "Sled Pull",
           "time": "5:38",
           "seconds": 338,
-          "place": 51
+          "place": 69
         },
         {
           "key": "run4",
@@ -511,7 +511,7 @@
           "label": "Burpee Broad Jumps",
           "time": "5:49",
           "seconds": 349,
-          "place": 22
+          "place": 24
         },
         {
           "key": "run5",
@@ -525,7 +525,7 @@
           "label": "Rowing",
           "time": "5:22",
           "seconds": 322,
-          "place": 31
+          "place": 38
         },
         {
           "key": "run6",
@@ -539,7 +539,7 @@
           "label": "Farmers Carry",
           "time": "2:03",
           "seconds": 123,
-          "place": 30
+          "place": 40
         },
         {
           "key": "run7",
@@ -553,7 +553,7 @@
           "label": "Sandbag Lunges",
           "time": "4:04",
           "seconds": 244,
-          "place": 11
+          "place": 13
         },
         {
           "key": "run8",
@@ -581,7 +581,7 @@
           "label": "Run total",
           "time": "47:45",
           "seconds": 2865,
-          "place": 43
+          "place": 52
         },
         {
           "key": "bestRunLap",
