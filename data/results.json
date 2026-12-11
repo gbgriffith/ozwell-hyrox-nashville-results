@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-11T16:19:24+00:00",
+  "updated": "2026-12-11T17:18:08+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -166,7 +166,7 @@
           "label": "Sled Push",
           "time": "2:29",
           "seconds": 149,
-          "place": 42
+          "place": 43
         },
         {
           "key": "run3",
@@ -194,7 +194,7 @@
           "label": "Burpee Broad Jumps",
           "time": "5:00",
           "seconds": 300,
-          "place": 67
+          "place": 68
         },
         {
           "key": "run5",
@@ -222,7 +222,7 @@
           "label": "Farmers Carry",
           "time": "2:10",
           "seconds": 130,
-          "place": 110
+          "place": 114
         },
         {
           "key": "run7",
@@ -271,7 +271,7 @@
           "label": "Best run lap",
           "time": "4:29",
           "seconds": 269,
-          "place": 67
+          "place": 69
         }
       ],
       "memberSplits": [],
@@ -292,8 +292,8 @@
       "bib": "91004",
       "time": "1:27:48",
       "seconds": 5268,
-      "rank": 492,
-      "rankAgeGroup": 105,
+      "rank": 497,
+      "rankAgeGroup": 106,
       "teamName": "",
       "members": [
         "Kyle Gatesy"
@@ -315,7 +315,7 @@
           "label": "SkiErg",
           "time": "4:34",
           "seconds": 274,
-          "place": 95
+          "place": 99
         },
         {
           "key": "run2",
@@ -329,7 +329,7 @@
           "label": "Sled Push",
           "time": "2:53",
           "seconds": 173,
-          "place": 96
+          "place": 101
         },
         {
           "key": "run3",
@@ -343,7 +343,7 @@
           "label": "Sled Pull",
           "time": "4:19",
           "seconds": 259,
-          "place": 80
+          "place": 83
         },
         {
           "key": "run4",
@@ -357,7 +357,7 @@
           "label": "Burpee Broad Jumps",
           "time": "5:54",
           "seconds": 354,
-          "place": 111
+          "place": 114
         },
         {
           "key": "run5",
@@ -371,7 +371,7 @@
           "label": "Rowing",
           "time": "4:46",
           "seconds": 286,
-          "place": 74
+          "place": 78
         },
         {
           "key": "run6",
@@ -399,7 +399,7 @@
           "label": "Sandbag Lunges",
           "time": "6:39",
           "seconds": 399,
-          "place": 159
+          "place": 170
         },
         {
           "key": "run8",
@@ -413,7 +413,7 @@
           "label": "Wall Balls",
           "time": "6:11",
           "seconds": 371,
-          "place": 77
+          "place": 80
         },
         {
           "key": "roxzone",
@@ -427,14 +427,14 @@
           "label": "Run total",
           "time": "43:19",
           "seconds": 2599,
-          "place": 117
+          "place": 121
         },
         {
           "key": "bestRunLap",
           "label": "Best run lap",
           "time": "4:48",
           "seconds": 288,
-          "place": 105
+          "place": 107
         }
       ],
       "memberSplits": [],
