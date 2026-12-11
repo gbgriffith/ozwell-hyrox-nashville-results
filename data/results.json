@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-11T04:12:41+00:00",
+  "updated": "2026-12-11T14:18:41+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -1877,7 +1877,7 @@
           "label": "Sled Pull",
           "time": "3:37",
           "seconds": 217,
-          "place": 108
+          "place": 109
         },
         {
           "key": "run4",
@@ -1905,7 +1905,7 @@
           "label": "Rowing",
           "time": "4:42",
           "seconds": 282,
-          "place": 94
+          "place": 95
         },
         {
           "key": "run6",
