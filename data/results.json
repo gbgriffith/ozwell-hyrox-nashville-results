@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-10T23:12:06+00:00",
+  "updated": "2026-12-11T00:12:15+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -619,8 +619,8 @@
       "bib": "155011",
       "time": "1:30:28",
       "seconds": 5428,
-      "rank": 207,
-      "rankAgeGroup": 49,
+      "rank": 300,
+      "rankAgeGroup": 67,
       "teamName": "",
       "members": [
         "Cheyenn Wright"
@@ -642,7 +642,7 @@
           "label": "SkiErg",
           "time": "5:04",
           "seconds": 304,
-          "place": 36
+          "place": 46
         },
         {
           "key": "run2",
@@ -656,7 +656,7 @@
           "label": "Sled Push",
           "time": "3:16",
           "seconds": 196,
-          "place": 103
+          "place": 129
         },
         {
           "key": "run3",
@@ -670,7 +670,7 @@
           "label": "Sled Pull",
           "time": "5:38",
           "seconds": 338,
-          "place": 81
+          "place": 107
         },
         {
           "key": "run4",
@@ -684,7 +684,7 @@
           "label": "Burpee Broad Jumps",
           "time": "5:49",
           "seconds": 349,
-          "place": 35
+          "place": 50
         },
         {
           "key": "run5",
@@ -698,7 +698,7 @@
           "label": "Rowing",
           "time": "5:22",
           "seconds": 322,
-          "place": 50
+          "place": 65
         },
         {
           "key": "run6",
@@ -712,7 +712,7 @@
           "label": "Farmers Carry",
           "time": "2:03",
           "seconds": 123,
-          "place": 50
+          "place": 63
         },
         {
           "key": "run7",
@@ -726,7 +726,7 @@
           "label": "Sandbag Lunges",
           "time": "4:04",
           "seconds": 244,
-          "place": 22
+          "place": 26
         },
         {
           "key": "run8",
@@ -754,14 +754,14 @@
           "label": "Run total",
           "time": "47:45",
           "seconds": 2865,
-          "place": 65
+          "place": 91
         },
         {
           "key": "bestRunLap",
           "label": "Best run lap",
           "time": "4:27",
           "seconds": 267,
-          "place": 14
+          "place": 16
         }
       ],
       "memberSplits": [],
@@ -1014,7 +1014,7 @@
           "label": "Sled Push",
           "time": "2:02",
           "seconds": 122,
-          "place": 263
+          "place": 264
         },
         {
           "key": "run3",
@@ -1179,7 +1179,7 @@
           "label": "Sled Push",
           "time": "1:54",
           "seconds": 114,
-          "place": 206
+          "place": 207
         },
         {
           "key": "run3",
