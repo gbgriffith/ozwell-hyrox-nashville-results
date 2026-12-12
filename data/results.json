@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-12T20:11:31+00:00",
+  "updated": "2026-12-12T21:13:58+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -129,7 +129,7 @@
       "bib": "83034",
       "time": "1:15:30",
       "seconds": 4530,
-      "rank": 387,
+      "rank": 386,
       "rankAgeGroup": 85,
       "teamName": "",
       "members": [
@@ -166,7 +166,7 @@
           "label": "Sled Push",
           "time": "2:29",
           "seconds": 149,
-          "place": 77
+          "place": 76
         },
         {
           "key": "run3",
@@ -222,7 +222,7 @@
           "label": "Farmers Carry",
           "time": "2:10",
           "seconds": 130,
-          "place": 235
+          "place": 234
         },
         {
           "key": "run7",
@@ -236,7 +236,7 @@
           "label": "Sandbag Lunges",
           "time": "4:41",
           "seconds": 281,
-          "place": 177
+          "place": 176
         },
         {
           "key": "run8",
@@ -292,7 +292,7 @@
       "bib": "91004",
       "time": "1:27:48",
       "seconds": 5268,
-      "rank": 1077,
+      "rank": 1074,
       "rankAgeGroup": 224,
       "teamName": "",
       "members": [
@@ -2517,8 +2517,8 @@
       "bib": "103018",
       "time": "2:17:12",
       "seconds": 8232,
-      "rank": 2223,
-      "rankAgeGroup": 188,
+      "rank": 2214,
+      "rankAgeGroup": 187,
       "teamName": "",
       "members": [
         "George Ferguson"
@@ -2540,7 +2540,7 @@
           "label": "SkiErg",
           "time": "4:46",
           "seconds": 286,
-          "place": 113
+          "place": 112
         },
         {
           "key": "run2",
@@ -2554,7 +2554,7 @@
           "label": "Sled Push",
           "time": "4:32",
           "seconds": 272,
-          "place": 182
+          "place": 181
         },
         {
           "key": "run3",
@@ -2568,7 +2568,7 @@
           "label": "Sled Pull",
           "time": "6:19",
           "seconds": 379,
-          "place": 173
+          "place": 172
         },
         {
           "key": "run4",
@@ -2582,7 +2582,7 @@
           "label": "Burpee Broad Jumps",
           "time": "11:04",
           "seconds": 664,
-          "place": 182
+          "place": 181
         },
         {
           "key": "run5",
@@ -2596,7 +2596,7 @@
           "label": "Rowing",
           "time": "5:25",
           "seconds": 325,
-          "place": 147
+          "place": 146
         },
         {
           "key": "run6",
@@ -2610,7 +2610,7 @@
           "label": "Farmers Carry",
           "time": "2:18",
           "seconds": 138,
-          "place": 120
+          "place": 119
         },
         {
           "key": "run7",
@@ -2624,7 +2624,7 @@
           "label": "Sandbag Lunges",
           "time": "10:51",
           "seconds": 651,
-          "place": 183
+          "place": 182
         },
         {
           "key": "run8",
@@ -2638,7 +2638,7 @@
           "label": "Wall Balls",
           "time": "10:54",
           "seconds": 654,
-          "place": 161
+          "place": 160
         },
         {
           "key": "roxzone",
@@ -2652,14 +2652,14 @@
           "label": "Run total",
           "time": "1:08:24",
           "seconds": 4104,
-          "place": 189
+          "place": 188
         },
         {
           "key": "bestRunLap",
           "label": "Best run lap",
           "time": "6:54",
           "seconds": 414,
-          "place": 186
+          "place": 185
         }
       ],
       "memberSplits": [],
