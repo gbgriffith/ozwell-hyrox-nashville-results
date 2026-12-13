@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-13T20:19:26+00:00",
+  "updated": "2026-12-13T21:11:36+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -619,8 +619,8 @@
       "bib": "155011",
       "time": "1:30:28",
       "seconds": 5428,
-      "rank": 535,
-      "rankAgeGroup": 120,
+      "rank": 679,
+      "rankAgeGroup": 148,
       "teamName": "",
       "members": [
         "Cheyenn Wright"
@@ -642,7 +642,7 @@
           "label": "SkiErg",
           "time": "5:04",
           "seconds": 304,
-          "place": 70
+          "place": 85
         },
         {
           "key": "run2",
@@ -656,7 +656,7 @@
           "label": "Sled Push",
           "time": "3:16",
           "seconds": 196,
-          "place": 247
+          "place": 266
         },
         {
           "key": "run3",
@@ -670,7 +670,7 @@
           "label": "Sled Pull",
           "time": "5:38",
           "seconds": 338,
-          "place": 206
+          "place": 235
         },
         {
           "key": "run4",
@@ -684,7 +684,7 @@
           "label": "Burpee Broad Jumps",
           "time": "5:49",
           "seconds": 349,
-          "place": 96
+          "place": 114
         },
         {
           "key": "run5",
@@ -698,7 +698,7 @@
           "label": "Rowing",
           "time": "5:22",
           "seconds": 322,
-          "place": 115
+          "place": 139
         },
         {
           "key": "run6",
@@ -712,7 +712,7 @@
           "label": "Farmers Carry",
           "time": "2:03",
           "seconds": 123,
-          "place": 107
+          "place": 123
         },
         {
           "key": "run7",
@@ -726,7 +726,7 @@
           "label": "Sandbag Lunges",
           "time": "4:04",
           "seconds": 244,
-          "place": 46
+          "place": 54
         },
         {
           "key": "run8",
@@ -740,7 +740,7 @@
           "label": "Wall Balls",
           "time": "3:53",
           "seconds": 233,
-          "place": 3
+          "place": 4
         },
         {
           "key": "roxzone",
@@ -754,14 +754,14 @@
           "label": "Run total",
           "time": "47:45",
           "seconds": 2865,
-          "place": 171
+          "place": 202
         },
         {
           "key": "bestRunLap",
           "label": "Best run lap",
           "time": "4:27",
           "seconds": 267,
-          "place": 27
+          "place": 34
         }
       ],
       "memberSplits": [],
@@ -1112,7 +1112,7 @@
           "label": "Run total",
           "time": "45:42",
           "seconds": 2742,
-          "place": 184
+          "place": 185
         },
         {
           "key": "bestRunLap",
@@ -1235,7 +1235,7 @@
           "label": "Farmers Carry",
           "time": "1:56",
           "seconds": 116,
-          "place": 470
+          "place": 473
         },
         {
           "key": "run7",
@@ -1277,7 +1277,7 @@
           "label": "Run total",
           "time": "43:29",
           "seconds": 2609,
-          "place": 118
+          "place": 119
         },
         {
           "key": "bestRunLap",
@@ -1305,8 +1305,8 @@
       "bib": "165035",
       "time": "1:55:42",
       "seconds": 6942,
-      "rank": 1230,
-      "rankAgeGroup": 119,
+      "rank": 1434,
+      "rankAgeGroup": 130,
       "teamName": "",
       "members": [
         "Stephanie Barrientos"
@@ -1328,7 +1328,7 @@
           "label": "SkiErg",
           "time": "5:10",
           "seconds": 310,
-          "place": 46
+          "place": 53
         },
         {
           "key": "run2",
@@ -1342,7 +1342,7 @@
           "label": "Sled Push",
           "time": "3:09",
           "seconds": 189,
-          "place": 96
+          "place": 102
         },
         {
           "key": "run3",
@@ -1356,7 +1356,7 @@
           "label": "Sled Pull",
           "time": "5:45",
           "seconds": 345,
-          "place": 83
+          "place": 91
         },
         {
           "key": "run4",
@@ -1370,7 +1370,7 @@
           "label": "Burpee Broad Jumps",
           "time": "10:34",
           "seconds": 634,
-          "place": 124
+          "place": 135
         },
         {
           "key": "run5",
@@ -1384,7 +1384,7 @@
           "label": "Rowing",
           "time": "5:43",
           "seconds": 343,
-          "place": 84
+          "place": 94
         },
         {
           "key": "run6",
@@ -1398,7 +1398,7 @@
           "label": "Farmers Carry",
           "time": "2:13",
           "seconds": 133,
-          "place": 75
+          "place": 82
         },
         {
           "key": "run7",
@@ -1412,7 +1412,7 @@
           "label": "Sandbag Lunges",
           "time": "6:55",
           "seconds": 415,
-          "place": 116
+          "place": 126
         },
         {
           "key": "run8",
@@ -1426,7 +1426,7 @@
           "label": "Wall Balls",
           "time": "7:24",
           "seconds": 444,
-          "place": 83
+          "place": 91
         },
         {
           "key": "roxzone",
@@ -1440,14 +1440,14 @@
           "label": "Run total",
           "time": "59:01",
           "seconds": 3541,
-          "place": 126
+          "place": 137
         },
         {
           "key": "bestRunLap",
           "label": "Best run lap",
           "time": "6:34",
           "seconds": 394,
-          "place": 125
+          "place": 136
         }
       ],
       "memberSplits": [],
@@ -1497,7 +1497,7 @@
       "bib": "172030",
       "time": "1:06:38",
       "seconds": 3998,
-      "rank": 9,
+      "rank": 10,
       "rankAgeGroup": 4,
       "teamName": "",
       "members": [
@@ -1520,7 +1520,7 @@
           "label": "SkiErg",
           "time": "4:43",
           "seconds": 283,
-          "place": 13
+          "place": 14
         },
         {
           "key": "run2",
@@ -1548,7 +1548,7 @@
           "label": "Sled Pull",
           "time": "4:34",
           "seconds": 274,
-          "place": 70
+          "place": 80
         },
         {
           "key": "run4",
@@ -1562,7 +1562,7 @@
           "label": "Burpee Broad Jumps",
           "time": "4:42",
           "seconds": 282,
-          "place": 31
+          "place": 39
         },
         {
           "key": "run5",
@@ -1604,7 +1604,7 @@
           "label": "Sandbag Lunges",
           "time": "3:23",
           "seconds": 203,
-          "place": 12
+          "place": 13
         },
         {
           "key": "run8",
@@ -1618,7 +1618,7 @@
           "label": "Wall Balls",
           "time": "3:59",
           "seconds": 239,
-          "place": 7
+          "place": 8
         },
         {
           "key": "roxzone",
@@ -3616,7 +3616,7 @@
           "label": "Sandbag Lunges",
           "time": "4:00",
           "seconds": 240,
-          "place": 342
+          "place": 343
         },
         {
           "key": "run8",
@@ -3630,7 +3630,7 @@
           "label": "Wall Balls",
           "time": "4:28",
           "seconds": 268,
-          "place": 320
+          "place": 321
         },
         {
           "key": "roxzone",
