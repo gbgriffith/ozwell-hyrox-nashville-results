@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-13T02:12:57+00:00",
+  "updated": "2026-12-13T03:17:25+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -129,7 +129,7 @@
       "bib": "83034",
       "time": "1:15:30",
       "seconds": 4530,
-      "rank": 387,
+      "rank": 388,
       "rankAgeGroup": 85,
       "teamName": "",
       "members": [
@@ -292,7 +292,7 @@
       "bib": "91004",
       "time": "1:27:48",
       "seconds": 5268,
-      "rank": 1078,
+      "rank": 1079,
       "rankAgeGroup": 224,
       "teamName": "",
       "members": [
@@ -1660,7 +1660,7 @@
       "bib": "192042",
       "time": "1:05:18",
       "seconds": 3918,
-      "rank": 124,
+      "rank": 126,
       "rankAgeGroup": 8,
       "teamName": "",
       "members": [
@@ -1825,7 +1825,7 @@
       "bib": "201023",
       "time": "1:17:18",
       "seconds": 4638,
-      "rank": 671,
+      "rank": 673,
       "rankAgeGroup": 195,
       "teamName": "",
       "members": [
@@ -2517,7 +2517,7 @@
       "bib": "103018",
       "time": "2:17:12",
       "seconds": 8232,
-      "rank": 2311,
+      "rank": 2312,
       "rankAgeGroup": 197,
       "teamName": "",
       "members": [
@@ -2680,8 +2680,8 @@
       "bib": "145013",
       "time": "1:17:10",
       "seconds": 4630,
-      "rank": 663,
-      "rankAgeGroup": 167,
+      "rank": 665,
+      "rankAgeGroup": 169,
       "teamName": "",
       "members": [
         "Wilson Huber",
@@ -2704,7 +2704,7 @@
           "label": "SkiErg",
           "time": "4:09",
           "seconds": 249,
-          "place": 106
+          "place": 107
         },
         {
           "key": "run2",
@@ -2746,7 +2746,7 @@
           "label": "Burpee Broad Jumps",
           "time": "3:10",
           "seconds": 190,
-          "place": 141
+          "place": 143
         },
         {
           "key": "run5",
@@ -2760,7 +2760,7 @@
           "label": "Rowing",
           "time": "4:15",
           "seconds": 255,
-          "place": 29
+          "place": 31
         },
         {
           "key": "run6",
@@ -2774,7 +2774,7 @@
           "label": "Farmers Carry",
           "time": "1:19",
           "seconds": 79,
-          "place": 14
+          "place": 15
         },
         {
           "key": "run7",
@@ -2788,7 +2788,7 @@
           "label": "Sandbag Lunges",
           "time": "2:57",
           "seconds": 177,
-          "place": 59
+          "place": 60
         },
         {
           "key": "run8",
@@ -2802,7 +2802,7 @@
           "label": "Wall Balls",
           "time": "4:39",
           "seconds": 279,
-          "place": 269
+          "place": 271
         },
         {
           "key": "roxzone",
@@ -2816,14 +2816,14 @@
           "label": "Run total",
           "time": "46:23",
           "seconds": 2783,
-          "place": 259
+          "place": 260
         },
         {
           "key": "bestRunLap",
           "label": "Best run lap",
           "time": "5:36",
           "seconds": 336,
-          "place": 313
+          "place": 315
         }
       ],
       "memberSplits": [],
@@ -2844,7 +2844,7 @@
       "bib": "164004",
       "time": "1:30:22",
       "seconds": 5422,
-      "rank": 1493,
+      "rank": 1495,
       "rankAgeGroup": 195,
       "teamName": "",
       "members": [
@@ -3139,14 +3139,14 @@
           "label": "Roxzone",
           "time": "5:15",
           "seconds": 315,
-          "place": 54
+          "place": 57
         },
         {
           "key": "runTotal",
           "label": "Run total",
           "time": "39:39",
           "seconds": 2379,
-          "place": 76
+          "place": 79
         },
         {
           "key": "bestRunLap",
@@ -3168,7 +3168,7 @@
     },
     {
       "id": "LR3MS4JI5FF26C",
-      "status": "upcoming",
+      "status": "finished",
       "division": "Pro Doubles",
       "divisionLabel": "Pro Doubles",
       "category": "Men",
@@ -3177,10 +3177,10 @@
       "day": "Saturday",
       "startWave": "19:50 HYROX DOUBLES MEN PRO",
       "bib": "195029",
-      "time": "",
-      "seconds": null,
-      "rank": null,
-      "rankAgeGroup": null,
+      "time": "1:09:06",
+      "seconds": 4146,
+      "rank": 136,
+      "rankAgeGroup": 24,
       "teamName": "",
       "members": [
         "Casey Godfrey",
@@ -3190,10 +3190,144 @@
         "Casey Godfrey"
       ],
       "splitsScope": "team",
-      "splits": [],
+      "splits": [
+        {
+          "key": "run1",
+          "label": "Run 1",
+          "time": "4:30",
+          "seconds": 270,
+          "place": null
+        },
+        {
+          "key": "skiErg",
+          "label": "SkiErg",
+          "time": "3:30",
+          "seconds": 210,
+          "place": 2
+        },
+        {
+          "key": "run2",
+          "label": "Run 2",
+          "time": "4:22",
+          "seconds": 262,
+          "place": null
+        },
+        {
+          "key": "sledPush",
+          "label": "Sled Push",
+          "time": "2:06",
+          "seconds": 126,
+          "place": 80
+        },
+        {
+          "key": "run3",
+          "label": "Run 3",
+          "time": "4:51",
+          "seconds": 291,
+          "place": null
+        },
+        {
+          "key": "sledPull",
+          "label": "Sled Pull",
+          "time": "3:41",
+          "seconds": 221,
+          "place": 147
+        },
+        {
+          "key": "run4",
+          "label": "Run 4",
+          "time": "4:42",
+          "seconds": 282,
+          "place": null
+        },
+        {
+          "key": "burpeeBroadJumps",
+          "label": "Burpee Broad Jumps",
+          "time": "0:06",
+          "seconds": 6,
+          "place": 1
+        },
+        {
+          "key": "run5",
+          "label": "Run 5",
+          "time": "4:55",
+          "seconds": 295,
+          "place": null
+        },
+        {
+          "key": "rowing",
+          "label": "Rowing",
+          "time": "4:15",
+          "seconds": 255,
+          "place": 173
+        },
+        {
+          "key": "run6",
+          "label": "Run 6",
+          "time": "4:43",
+          "seconds": 283,
+          "place": null
+        },
+        {
+          "key": "farmersCarry",
+          "label": "Farmers Carry",
+          "time": "1:55",
+          "seconds": 115,
+          "place": 236
+        },
+        {
+          "key": "run7",
+          "label": "Run 7",
+          "time": "4:56",
+          "seconds": 296,
+          "place": null
+        },
+        {
+          "key": "sandbagLunges",
+          "label": "Sandbag Lunges",
+          "time": "4:11",
+          "seconds": 251,
+          "place": 219
+        },
+        {
+          "key": "run8",
+          "label": "Run 8",
+          "time": "4:47",
+          "seconds": 287,
+          "place": null
+        },
+        {
+          "key": "wallBalls",
+          "label": "Wall Balls",
+          "time": "4:26",
+          "seconds": 266,
+          "place": 150
+        },
+        {
+          "key": "roxzone",
+          "label": "Roxzone",
+          "time": "7:18",
+          "seconds": 438,
+          "place": 219
+        },
+        {
+          "key": "runTotal",
+          "label": "Run total",
+          "time": "37:42",
+          "seconds": 2262,
+          "place": 152
+        },
+        {
+          "key": "bestRunLap",
+          "label": "Best run lap",
+          "time": "4:22",
+          "seconds": 262,
+          "place": 195
+        }
+      ],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FF26C&lang=EN_CAP&event=HDP_LR3MS4JI1A86&num_results=100&pidp=upcoming_nav",
+      "sourceUrl": "https://results.hyrox.com/season-9/?content=detail&fpid=list&pid=list&idp=LR3MS4JI5FF26C&lang=EN_CAP&event=HDP_LR3MS4JI1A86&num_results=100&pidp=ranking_nav",
       "listedAs": []
     },
     {
