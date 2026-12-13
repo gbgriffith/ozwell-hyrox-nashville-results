@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-13T01:17:37+00:00",
+  "updated": "2026-12-13T02:12:57+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -1933,7 +1933,7 @@
           "label": "Sandbag Lunges",
           "time": "3:44",
           "seconds": 224,
-          "place": 239
+          "place": 240
         },
         {
           "key": "run8",
@@ -2746,7 +2746,7 @@
           "label": "Burpee Broad Jumps",
           "time": "3:10",
           "seconds": 190,
-          "place": 140
+          "place": 141
         },
         {
           "key": "run5",
@@ -2869,7 +2869,7 @@
           "label": "SkiErg",
           "time": "4:40",
           "seconds": 280,
-          "place": 232
+          "place": 233
         },
         {
           "key": "run2",
@@ -2883,7 +2883,7 @@
           "label": "Sled Push",
           "time": "2:53",
           "seconds": 173,
-          "place": 274
+          "place": 276
         },
         {
           "key": "run3",
@@ -2897,7 +2897,7 @@
           "label": "Sled Pull",
           "time": "4:43",
           "seconds": 283,
-          "place": 246
+          "place": 248
         },
         {
           "key": "run4",
@@ -2953,7 +2953,7 @@
           "label": "Sandbag Lunges",
           "time": "5:06",
           "seconds": 306,
-          "place": 231
+          "place": 232
         },
         {
           "key": "run8",
@@ -2967,7 +2967,7 @@
           "label": "Wall Balls",
           "time": "5:41",
           "seconds": 341,
-          "place": 224
+          "place": 225
         },
         {
           "key": "roxzone",
@@ -2998,7 +2998,7 @@
     },
     {
       "id": "LR3MS4JI5FFA43",
-      "status": "upcoming",
+      "status": "finished",
       "division": "Pro Doubles",
       "divisionLabel": "Pro Doubles",
       "category": "Women",
@@ -3007,10 +3007,10 @@
       "day": "Saturday",
       "startWave": "18:10 HYROX DOUBLES WOMEN PRO",
       "bib": "181020",
-      "time": "",
-      "seconds": null,
-      "rank": null,
-      "rankAgeGroup": null,
+      "time": "1:12:08",
+      "seconds": 4328,
+      "rank": 74,
+      "rankAgeGroup": 8,
       "teamName": "",
       "members": [
         "Tricia Godfrey",
@@ -3021,10 +3021,144 @@
         "Stacey Weimer"
       ],
       "splitsScope": "team",
-      "splits": [],
+      "splits": [
+        {
+          "key": "run1",
+          "label": "Run 1",
+          "time": "5:04",
+          "seconds": 304,
+          "place": null
+        },
+        {
+          "key": "skiErg",
+          "label": "SkiErg",
+          "time": "4:24",
+          "seconds": 264,
+          "place": 91
+        },
+        {
+          "key": "run2",
+          "label": "Run 2",
+          "time": "4:44",
+          "seconds": 284,
+          "place": null
+        },
+        {
+          "key": "sledPush",
+          "label": "Sled Push",
+          "time": "2:26",
+          "seconds": 146,
+          "place": 102
+        },
+        {
+          "key": "run3",
+          "label": "Run 3",
+          "time": "5:03",
+          "seconds": 303,
+          "place": null
+        },
+        {
+          "key": "sledPull",
+          "label": "Sled Pull",
+          "time": "4:10",
+          "seconds": 250,
+          "place": 133
+        },
+        {
+          "key": "run4",
+          "label": "Run 4",
+          "time": "5:11",
+          "seconds": 311,
+          "place": null
+        },
+        {
+          "key": "burpeeBroadJumps",
+          "label": "Burpee Broad Jumps",
+          "time": "3:01",
+          "seconds": 181,
+          "place": 72
+        },
+        {
+          "key": "run5",
+          "label": "Run 5",
+          "time": "4:58",
+          "seconds": 298,
+          "place": null
+        },
+        {
+          "key": "rowing",
+          "label": "Rowing",
+          "time": "4:42",
+          "seconds": 282,
+          "place": 81
+        },
+        {
+          "key": "run6",
+          "label": "Run 6",
+          "time": "4:56",
+          "seconds": 296,
+          "place": null
+        },
+        {
+          "key": "farmersCarry",
+          "label": "Farmers Carry",
+          "time": "1:33",
+          "seconds": 93,
+          "place": 27
+        },
+        {
+          "key": "run7",
+          "label": "Run 7",
+          "time": "4:57",
+          "seconds": 297,
+          "place": null
+        },
+        {
+          "key": "sandbagLunges",
+          "label": "Sandbag Lunges",
+          "time": "3:13",
+          "seconds": 193,
+          "place": 52
+        },
+        {
+          "key": "run8",
+          "label": "Run 8",
+          "time": "4:51",
+          "seconds": 291,
+          "place": null
+        },
+        {
+          "key": "wallBalls",
+          "label": "Wall Balls",
+          "time": "3:49",
+          "seconds": 229,
+          "place": 72
+        },
+        {
+          "key": "roxzone",
+          "label": "Roxzone",
+          "time": "5:15",
+          "seconds": 315,
+          "place": 54
+        },
+        {
+          "key": "runTotal",
+          "label": "Run total",
+          "time": "39:39",
+          "seconds": 2379,
+          "place": 76
+        },
+        {
+          "key": "bestRunLap",
+          "label": "Best run lap",
+          "time": "4:44",
+          "seconds": 284,
+          "place": 87
+        }
+      ],
       "memberSplits": [],
       "disqualified": "",
-      "sourceUrl": "https://startlist.hyrox.com/?content=detail&fpid=startlist_list&pid=startlist_list&idp=LR3MS4JI5FFA43&lang=EN_CAP&event=HDP_LR3MS4JI1A86&num_results=100&pidp=upcoming_nav",
+      "sourceUrl": "https://results.hyrox.com/season-9/?content=detail&fpid=list&pid=list&idp=LR3MS4JI5FFA43&lang=EN_CAP&event=HDP_LR3MS4JI1A86&num_results=100&pidp=ranking_nav",
       "listedAs": [
         {
           "roster": "Stacey Weimer",
