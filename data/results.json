@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-13T03:17:25+00:00",
+  "updated": "2026-12-13T04:19:26+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -292,7 +292,7 @@
       "bib": "91004",
       "time": "1:27:48",
       "seconds": 5268,
-      "rank": 1079,
+      "rank": 1080,
       "rankAgeGroup": 224,
       "teamName": "",
       "members": [
@@ -1660,7 +1660,7 @@
       "bib": "192042",
       "time": "1:05:18",
       "seconds": 3918,
-      "rank": 126,
+      "rank": 127,
       "rankAgeGroup": 8,
       "teamName": "",
       "members": [
@@ -1825,8 +1825,8 @@
       "bib": "201023",
       "time": "1:17:18",
       "seconds": 4638,
-      "rank": 673,
-      "rankAgeGroup": 195,
+      "rank": 674,
+      "rankAgeGroup": 196,
       "teamName": "",
       "members": [
         "Gina Love",
@@ -1891,7 +1891,7 @@
           "label": "Burpee Broad Jumps",
           "time": "2:55",
           "seconds": 175,
-          "place": 102
+          "place": 103
         },
         {
           "key": "run5",
@@ -1905,7 +1905,7 @@
           "label": "Rowing",
           "time": "4:42",
           "seconds": 282,
-          "place": 252
+          "place": 253
         },
         {
           "key": "run6",
@@ -1933,7 +1933,7 @@
           "label": "Sandbag Lunges",
           "time": "3:44",
           "seconds": 224,
-          "place": 240
+          "place": 241
         },
         {
           "key": "run8",
@@ -1968,7 +1968,7 @@
           "label": "Best run lap",
           "time": "4:39",
           "seconds": 279,
-          "place": 129
+          "place": 130
         }
       ],
       "memberSplits": [],
@@ -2517,7 +2517,7 @@
       "bib": "103018",
       "time": "2:17:12",
       "seconds": 8232,
-      "rank": 2312,
+      "rank": 2314,
       "rankAgeGroup": 197,
       "teamName": "",
       "members": [
@@ -2680,7 +2680,7 @@
       "bib": "145013",
       "time": "1:17:10",
       "seconds": 4630,
-      "rank": 665,
+      "rank": 666,
       "rankAgeGroup": 169,
       "teamName": "",
       "members": [
@@ -2844,7 +2844,7 @@
       "bib": "164004",
       "time": "1:30:22",
       "seconds": 5422,
-      "rank": 1495,
+      "rank": 1496,
       "rankAgeGroup": 195,
       "teamName": "",
       "members": [
@@ -3179,8 +3179,8 @@
       "bib": "195029",
       "time": "1:09:06",
       "seconds": 4146,
-      "rank": 136,
-      "rankAgeGroup": 24,
+      "rank": 161,
+      "rankAgeGroup": 29,
       "teamName": "",
       "members": [
         "Casey Godfrey",
@@ -3259,7 +3259,7 @@
           "label": "Rowing",
           "time": "4:15",
           "seconds": 255,
-          "place": 173
+          "place": 175
         },
         {
           "key": "run6",
@@ -3273,7 +3273,7 @@
           "label": "Farmers Carry",
           "time": "1:55",
           "seconds": 115,
-          "place": 236
+          "place": 274
         },
         {
           "key": "run7",
@@ -3287,7 +3287,7 @@
           "label": "Sandbag Lunges",
           "time": "4:11",
           "seconds": 251,
-          "place": 219
+          "place": 267
         },
         {
           "key": "run8",
@@ -3301,21 +3301,21 @@
           "label": "Wall Balls",
           "time": "4:26",
           "seconds": 266,
-          "place": 150
+          "place": 202
         },
         {
           "key": "roxzone",
           "label": "Roxzone",
           "time": "7:18",
           "seconds": 438,
-          "place": 219
+          "place": 277
         },
         {
           "key": "runTotal",
           "label": "Run total",
           "time": "37:42",
           "seconds": 2262,
-          "place": 152
+          "place": 174
         },
         {
           "key": "bestRunLap",
