@@ -3,7 +3,7 @@
   "venue": "Music City Center",
   "startDate": "2026-12-09",
   "endDate": "2026-12-13",
-  "updated": "2026-12-14T03:20:45+00:00",
+  "updated": "2026-12-14T04:18:27+00:00",
   "officialResults": false,
   "roster": [
     "Felicity Stewart",
@@ -3710,7 +3710,7 @@
           "label": "Sled Push",
           "time": "2:17",
           "seconds": 137,
-          "place": 334
+          "place": 336
         },
         {
           "key": "run3",
@@ -3724,7 +3724,7 @@
           "label": "Sled Pull",
           "time": "4:01",
           "seconds": 241,
-          "place": 336
+          "place": 338
         },
         {
           "key": "run4",
@@ -3738,7 +3738,7 @@
           "label": "Burpee Broad Jumps",
           "time": "3:30",
           "seconds": 210,
-          "place": 217
+          "place": 218
         },
         {
           "key": "run5",
@@ -3794,7 +3794,7 @@
           "label": "Wall Balls",
           "time": "4:12",
           "seconds": 252,
-          "place": 158
+          "place": 159
         },
         {
           "key": "roxzone",
@@ -3836,7 +3836,7 @@
       "bib": "175004",
       "time": "1:41:13",
       "seconds": 6073,
-      "rank": 1811,
+      "rank": 1813,
       "rankAgeGroup": 115,
       "teamName": "",
       "members": [
